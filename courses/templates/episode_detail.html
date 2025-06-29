@@ -1,0 +1,1373 @@
+{##}
+{#<!-- templates/courses/episode_detail.html -->#}
+{#{% extends 'base.html' %}#}
+{##}
+{#{% block title %}{{ episode.title }} - {{ course.title }}{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#<div class="container-fluid">#}
+{#    <div class="row">#}
+{#        <!-- Main Video Content -->#}
+{#        <div class="col-lg-8">#}
+{#            <div class="card mb-4">#}
+{#                <div class="card-body p-0">#}
+{#                    {% if episode.youtube_video_id %}#}
+{#                        <div class="video-container">#}
+{#                            <iframe#}
+{#                                src="https://www.youtube.com/embed/{{ episode.youtube_video_id }}?autoplay=0&rel=0&modestbranding=1&fs=1&cc_load_policy=1&iv_load_policy=3&showinfo=0&html5=1&h1=en&origin=http://{{ request.get_host }}"#}
+{#                                frameborder="0"#}
+{#                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"#}
+{#                                referrerpolicy="strict-origin-when-cross-origin"#}
+{#                                allowfullscreen#}
+{#                                onerror="showVideoError()">#}
+{#                            </iframe>#}
+{#                        </div>#}
+{##}
+{#                        <!-- Fallback options if embed fails -->#}
+{#                        <div id="video-error" style="display: none;" class="text-center p-4 bg-light border rounded">#}
+{#                            <i class="fab fa-youtube fa-3x text-danger mb-3"></i>#}
+{#                            <h5>Video Embedding Restricted</h5>#}
+{#                            <p class="text-muted mb-3">This video cannot be embedded, but you can watch it directly on YouTube.</p>#}
+{#                            <div class="d-flex gap-2 justify-content-center">#}
+{#                                <a href="{{ episode.youtube_video_url }}" target="_blank" class="btn btn-danger">#}
+{#                                    <i class="fab fa-youtube me-2"></i>#}
+{#                                    Watch on YouTube#}
+{#                                </a>#}
+{#                                <button onclick="retryEmbed()" class="btn btn-outline-primary">#}
+{#                                    <i class="fas fa-redo me-2"></i>#}
+{#                                    Retry Embed#}
+{#                                </button>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    {% else %}#}
+{#                        <div class="text-center p-5 bg-light">#}
+{#                            <i class="fas fa-video-slash fa-3x text-muted mb-3"></i>#}
+{#                            <h5 class="text-muted">Video not available</h5>#}
+{#                            <p class="text-muted">#}
+{#                                Search query: "{{ episode.youtube_search_query }}"#}
+{#                            </p>#}
+{#                        </div>#}
+{#                    {% endif %}#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#            <!-- Episode Info -->#}
+{#            <div class="card mb-4">#}
+{#                <div class="card-body">#}
+{#                    <div class="d-flex justify-content-between align-items-start mb-3">#}
+{#                        <div>#}
+{#                            <h2 class="h4 mb-2">{{ episode.title }}</h2>#}
+{#                            <p class="text-muted mb-0">#}
+{#                                <i class="fas fa-folder me-1"></i>#}
+{#                                {{ chapter.title }}#}
+{#                            </p>#}
+{#                        </div>#}
+{#                        <div class="text-end">#}
+{#                            <small class="text-muted">#}
+{#                                Episode {{ current_index }} of {{ total_episodes }}#}
+{#                            </small>#}
+{#                        </div>#}
+{#                    </div>#}
+{##}
+{#                    {% if episode.youtube_video_title %}#}
+{#                        <div class="alert alert-light border-orange">#}
+{#                            <div class="d-flex justify-content-between align-items-start">#}
+{#                                <div>#}
+{#                                    <h6 class="mb-2">#}
+{#                                        <i class="fab fa-youtube text-danger me-2"></i>#}
+{#                                        YouTube Video#}
+{#                                    </h6>#}
+{#                                    <p class="mb-2">{{ episode.youtube_video_title }}</p>#}
+{#                                    {% if episode.view_count or episode.like_count %}#}
+{#                                        <div class="d-flex gap-3">#}
+{#                                            {% if episode.view_count %}#}
+{#                                                <small class="text-muted">#}
+{#                                                    <i class="fas fa-eye me-1"></i>#}
+{#                                                    {{ episode.view_count|floatformat:0 }} views#}
+{#                                                </small>#}
+{#                                            {% endif %}#}
+{#                                            {% if episode.like_count %}#}
+{#                                                <small class="text-muted">#}
+{#                                                    <i class="fas fa-thumbs-up me-1"></i>#}
+{#                                                    {{ episode.like_count|floatformat:0 }} likes#}
+{#                                                </small>#}
+{#                                            {% endif %}#}
+{#                                        </div>#}
+{#                                    {% endif %}#}
+{#                                </div>#}
+{#                                <div>#}
+{#                                    <a href="{{ episode.youtube_video_url }}" target="_blank" class="btn btn-danger btn-sm">#}
+{#                                        <i class="fab fa-youtube me-1"></i>#}
+{#                                        Open in YouTube#}
+{#                                    </a>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    {% endif %}#}
+{##}
+{#                    <!-- Progress Bar -->#}
+{#                    <div class="progress mb-3" style="height: 8px;">#}
+{#                        <div class="progress-bar"#}
+{#                             style="width: {{ current_index|floatformat:0 }}%"#}
+{#                             aria-valuenow="{{ current_index }}"#}
+{#                             aria-valuemin="0"#}
+{#                             aria-valuemax="{{ total_episodes }}">#}
+{#                        </div>#}
+{#                    </div>#}
+{#                    <small class="text-muted">#}
+{#                        Progress: {{ current_index }} / {{ total_episodes }} episodes completed#}
+{#                    </small>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#            <!-- NEW FEATURES: Summary, Quiz, and Notes -->#}
+{#            {% if episode.youtube_video_id %}#}
+{#            <div class="card mb-4">#}
+{#                <div class="card-header">#}
+{#                    <ul class="nav nav-tabs card-header-tabs" id="episodeTabs" role="tablist">#}
+{#                        <li class="nav-item" role="presentation">#}
+{#                            <button class="nav-link active" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary" type="button" role="tab">#}
+{#                                <i class="fas fa-file-text me-2"></i>#}
+{#                                Summary#}
+{#                            </button>#}
+{#                        </li>#}
+{#                        <li class="nav-item" role="presentation">#}
+{#                            <button class="nav-link" id="quiz-tab" data-bs-toggle="tab" data-bs-target="#quiz" type="button" role="tab">#}
+{#                                <i class="fas fa-question-circle me-2"></i>#}
+{#                                Quiz#}
+{#                            </button>#}
+{#                        </li>#}
+{#                        <li class="nav-item" role="presentation">#}
+{#                            <button class="nav-link" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes" type="button" role="tab">#}
+{#                                <i class="fas fa-sticky-note me-2"></i>#}
+{#                                Notes#}
+{#                            </button>#}
+{#                        </li>#}
+{#                    </ul>#}
+{#                </div>#}
+{#                <div class="card-body">#}
+{#                    <div class="tab-content" id="episodeTabContent">#}
+{#                        <!-- Summary Tab -->#}
+{#                        <div class="tab-pane fade show active" id="summary" role="tabpanel">#}
+{#                            <div id="summary-content">#}
+{#                                {% if has_transcript %}#}
+{#                                    <div id="summary-text">#}
+{#                                        <p>Loading summary...</p>#}
+{#                                    </div>#}
+{#                                {% else %}#}
+{#                                    <div class="text-center">#}
+{#                                        <i class="fas fa-file-text fa-3x text-muted mb-3"></i>#}
+{#                                        <h5>Generate Video Summary</h5>#}
+{#                                        <p class="text-muted mb-3">Get an AI-generated summary of this video's content</p>#}
+{#                                        <button id="generate-summary-btn" class="btn btn-primary">#}
+{#                                            <i class="fas fa-magic me-2"></i>#}
+{#                                            Generate Summary#}
+{#                                        </button>#}
+{#                                    </div>#}
+{#                                {% endif %}#}
+{#                                <div id="summary-loading" style="display: none;" class="text-center">#}
+{#                                    <div class="spinner-border text-primary" role="status">#}
+{#                                        <span class="visually-hidden">Loading...</span>#}
+{#                                    </div>#}
+{#                                    <p class="mt-3">Generating summary...</p>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <!-- Quiz Tab -->#}
+{#                        <div class="tab-pane fade" id="quiz" role="tabpanel">#}
+{#                            <div id="quiz-content">#}
+{#                                {% if has_quiz %}#}
+{#                                    <div id="quiz-questions">#}
+{#                                        <p>Loading quiz...</p>#}
+{#                                    </div>#}
+{#                                {% else %}#}
+{#                                    <div class="text-center">#}
+{#                                        <i class="fas fa-question-circle fa-3x text-muted mb-3"></i>#}
+{#                                        <h5>Test Your Knowledge</h5>#}
+{#                                        <p class="text-muted mb-3">Take a quiz based on this video's content</p>#}
+{#                                        <button id="generate-quiz-btn" class="btn btn-success">#}
+{#                                            <i class="fas fa-brain me-2"></i>#}
+{#                                            Generate Quiz#}
+{#                                        </button>#}
+{#                                    </div>#}
+{#                                {% endif %}#}
+{#                                <div id="quiz-loading" style="display: none;" class="text-center">#}
+{#                                    <div class="spinner-border text-success" role="status">#}
+{#                                        <span class="visually-hidden">Loading...</span>#}
+{#                                    </div>#}
+{#                                    <p class="mt-3">Generating quiz...</p>#}
+{#                                </div>#}
+{#                            </div>#}
+{#                        </div>#}
+{##}
+{#                        <!-- Notes Tab -->#}
+{#                        <div class="tab-pane fade" id="notes" role="tabpanel">#}
+{#                            <div id="notes-content">#}
+{#                                <div class="text-center">#}
+{#                                    <i class="fas fa-sticky-note fa-3x text-muted mb-3"></i>#}
+{#                                    <h5>Study Notes</h5>#}
+{#                                    <p class="text-muted mb-3">Get structured study notes from this video</p>#}
+{#                                    <button id="generate-notes-btn" class="btn btn-info">#}
+{#                                        <i class="fas fa-book me-2"></i>#}
+{#                                        Generate Notes#}
+{#                                    </button>#}
+{#                                </div>#}
+{#                                <div id="notes-loading" style="display: none;" class="text-center">#}
+{#                                    <div class="spinner-border text-info" role="status">#}
+{#                                        <span class="visually-hidden">Loading...</span>#}
+{#                                    </div>#}
+{#                                    <p class="mt-3">Generating notes...</p>#}
+{#                                </div>#}
+{#                                <div id="notes-text" style="display: none;"></div>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#            {% endif %}#}
+{##}
+{#            <!-- Navigation -->#}
+{#            <div class="card">#}
+{#                <div class="card-body">#}
+{#                    <div class="row">#}
+{#                        <div class="col-6">#}
+{#                            {% if prev_episode %}#}
+{#                                <a href="{% url 'episode_detail' prev_episode.id %}" class="btn btn-outline-primary">#}
+{#                                    <i class="fas fa-chevron-left me-2"></i>#}
+{#                                    Previous Episode#}
+{#                                </a>#}
+{#                            {% endif %}#}
+{#                        </div>#}
+{#                        <div class="col-6 text-end">#}
+{#                            {% if next_episode %}#}
+{#                                <a href="{% url 'episode_detail' next_episode.id %}" class="btn btn-primary">#}
+{#                                    Next Episode#}
+{#                                    <i class="fas fa-chevron-right ms-2"></i>#}
+{#                                </a>#}
+{#                            {% else %}#}
+{#                                <span class="btn btn-success">#}
+{#                                    <i class="fas fa-check me-2"></i>#}
+{#                                    Course Complete!#}
+{#                                </span>#}
+{#                            {% endif %}#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{##}
+{#        <!-- Sidebar - Course Navigation -->#}
+{#        <div class="col-lg-4">#}
+{#            <div class="sidebar">#}
+{#                <div class="d-flex align-items-center justify-content-between mb-4">#}
+{#                    <h5 class="mb-0">#}
+{#                        <i class="fas fa-list me-2 text-orange"></i>#}
+{#                        Course Content#}
+{#                    </h5>#}
+{#                    <a href="{% url 'course_detail' course.id %}" class="btn btn-sm btn-outline-primary">#}
+{#                        <i class="fas fa-eye me-1"></i>#}
+{#                        Overview#}
+{#                    </a>#}
+{#                </div>#}
+{##}
+{#                <!-- Course Progress -->#}
+{#                <div class="card mb-4 bg-light">#}
+{#                    <div class="card-body text-center">#}
+{#                        <h6 class="text-orange">{{ course.title }}</h6>#}
+{#                        <div class="progress mb-2" style="height: 10px;">#}
+{#                            <div class="progress-bar"#}
+{#                                 style="width: {{ progress_percentage }}%">#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <small class="text-muted">#}
+{#                            {{ progress_percentage|floatformat:0 }}% Complete#}
+{#                        </small>#}
+{#                    </div>#}
+{#                </div>#}
+{##}
+{#                <!-- Chapter & Episode List -->#}
+{#                {% for chapter in course.chapters.all %}#}
+{#                    <div class="mb-3">#}
+{#                        <h6 class="text-muted mb-2">#}
+{#                            <i class="fas fa-folder me-1"></i>#}
+{#                            {{ chapter.title }}#}
+{#                        </h6>#}
+{#                        {% for ep in chapter.episodes.all %}#}
+{#                            <div class="episode-nav-item mb-2">#}
+{#                                <a href="{% url 'episode_detail' ep.id %}"#}
+{#                                   class="d-block p-2 text-decoration-none rounded {% if ep.id == episode.id %}bg-primary text-white{% else %}bg-white text-dark{% endif %}">#}
+{#                                    <div class="d-flex align-items-center">#}
+{#                                        <div class="me-2">#}
+{#                                            {% if ep.id == episode.id %}#}
+{#                                                <i class="fas fa-play-circle text-orange"></i>#}
+{#                                            {% else %}#}
+{#                                                <i class="far fa-play-circle text-muted"></i>#}
+{#                                            {% endif %}#}
+{#                                        </div>#}
+{#                                        <div class="flex-grow-1">#}
+{#                                            <div class="fw-bold" style="font-size: 0.9rem;">#}
+{#                                                {{ ep.title|truncatechars:40 }}#}
+{#                                            </div>#}
+{#                                            {% if ep.youtube_video_title %}#}
+{#                                                <small class="{% if ep.id == episode.id %}text-light{% else %}text-muted{% endif %}">#}
+{#                                                    {{ ep.youtube_video_title|truncatechars:35 }}#}
+{#                                                </small>#}
+{#                                            {% endif %}#}
+{#                                        </div>#}
+{#                                    </div>#}
+{#                                </a>#}
+{#                            </div>#}
+{#                        {% endfor %}#}
+{#                    </div>#}
+{#                {% endfor %}#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#<style>#}
+{#    .episode-nav-item a:hover {#}
+{#        background-color: #f8f9fa !important;#}
+{#        color: var(--dark-gray) !important;#}
+{#    }#}
+{##}
+{#    .episode-nav-item a.bg-primary:hover {#}
+{#        background-color: var(--primary-blue) !important;#}
+{#        color: white !important;#}
+{#    }#}
+{##}
+{#    .video-container {#}
+{#        background: #000;#}
+{#    }#}
+{##}
+{#    .quiz-question {#}
+{#        margin-bottom: 2rem;#}
+{#    }#}
+{##}
+{#    .quiz-answer {#}
+{#        cursor: pointer;#}
+{#        transition: all 0.2s;#}
+{#    }#}
+{##}
+{#    .quiz-answer:hover {#}
+{#        background-color: #f8f9fa;#}
+{#    }#}
+{##}
+{#    .quiz-answer.correct {#}
+{#        background-color: #d4edda;#}
+{#        border-color: #28a745;#}
+{#    }#}
+{##}
+{#    .quiz-answer.incorrect {#}
+{#        background-color: #f8d7da;#}
+{#        border-color: #dc3545;#}
+{#    }#}
+{##}
+{#    @media (max-width: 991.98px) {#}
+{#        .sidebar {#}
+{#            margin-top: 2rem;#}
+{#        }#}
+{#    }#}
+{#</style>#}
+{##}
+{#{% block scripts %}#}
+{#<script>#}
+{#    // Auto-advance to next episode (optional)#}
+{#    // You can add functionality here to mark episodes as completed#}
+{#    // and automatically advance to the next episode#}
+{##}
+{#    document.addEventListener('DOMContentLoaded', function() {#}
+{#        // Mark current episode as viewed#}
+{#        console.log('Viewing episode: {{ episode.title }}');#}
+{##}
+{#        // Check if video loads properly#}
+{#        const iframe = document.querySelector('.video-container iframe');#}
+{#        if (iframe) {#}
+{#            // Set a timeout to check if video loads#}
+{#            setTimeout(function() {#}
+{#                checkVideoLoad();#}
+{#            }, 3000);#}
+{#        }#}
+{##}
+{#        // Load existing content#}
+{#        loadExistingSummary();#}
+{#        loadExistingQuiz();#}
+{#    });#}
+{##}
+{#    // Load existing summary if available#}
+{#    function loadExistingSummary() {#}
+{#        {% if has_transcript %}#}
+{#        fetch('{% url "get_episode_summary" episode.id %}')#}
+{#            .then(response => response.json())#}
+{#            .then(data => {#}
+{#                if (data.success) {#}
+{#                    document.getElementById('summary-text').innerHTML =#}
+{#                        '<div class="alert alert-info">' + data.summary + '</div>';#}
+{#                }#}
+{#            });#}
+{#        {% endif %}#}
+{#    }#}
+{##}
+{#    // Load existing quiz if available#}
+{#    function loadExistingQuiz() {#}
+{#        {% if has_quiz %}#}
+{#        fetch('{% url "get_episode_quiz" episode.id %}')#}
+{#            .then(response => response.json())#}
+{#            .then(data => {#}
+{#                if (data.success) {#}
+{#                    displayQuiz(data.quiz);#}
+{#                }#}
+{#            });#}
+{#        {% endif %}#}
+{#    }#}
+{##}
+{#    // Generate Summary#}
+{#    document.getElementById('generate-summary-btn')?.addEventListener('click', function() {#}
+{#        const btn = this;#}
+{#        const originalText = btn.innerHTML;#}
+{##}
+{#        btn.disabled = true;#}
+{#        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';#}
+{##}
+{#        document.getElementById('summary-content').querySelector('.text-center').style.display = 'none';#}
+{#        document.getElementById('summary-loading').style.display = 'block';#}
+{##}
+{#        fetch('{% url "generate_episode_summary" episode.id %}', {#}
+{#            method: 'POST',#}
+{#            headers: {#}
+{#                'X-CSRFToken': '{{ csrf_token }}',#}
+{#                'Content-Type': 'application/json',#}
+{#            },#}
+{#        })#}
+{#        .then(response => response.json())#}
+{#        .then(data => {#}
+{#            document.getElementById('summary-loading').style.display = 'none';#}
+{##}
+{#            if (data.success) {#}
+{#                document.getElementById('summary-content').innerHTML =#}
+{#                    '<div class="alert alert-info">' + data.summary + '</div>';#}
+{#            } else {#}
+{#                document.getElementById('summary-content').innerHTML =#}
+{#                    '<div class="alert alert-danger">Error: ' + data.error + '</div>';#}
+{#            }#}
+{#        })#}
+{#        .catch(error => {#}
+{#            document.getElementById('summary-loading').style.display = 'none';#}
+{#            document.getElementById('summary-content').innerHTML =#}
+{#                '<div class="alert alert-danger">Error generating summary</div>';#}
+{#        });#}
+{#    });#}
+{##}
+{#    // Generate Quiz#}
+{#    document.getElementById('generate-quiz-btn')?.addEventListener('click', function() {#}
+{#        const btn = this;#}
+{#        const originalText = btn.innerHTML;#}
+{##}
+{#        btn.disabled = true;#}
+{#        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';#}
+{##}
+{#        document.getElementById('quiz-content').querySelector('.text-center').style.display = 'none';#}
+{#        document.getElementById('quiz-loading').style.display = 'block';#}
+{##}
+{#        fetch('{% url "generate_episode_quiz" episode.id %}', {#}
+{#            method: 'POST',#}
+{#            headers: {#}
+{#                'X-CSRFToken': '{{ csrf_token }}',#}
+{#                'Content-Type': 'application/json',#}
+{#            },#}
+{#        })#}
+{#        .then(response => response.json())#}
+{#        .then(data => {#}
+{#            document.getElementById('quiz-loading').style.display = 'none';#}
+{##}
+{#            if (data.success) {#}
+{#                displayQuiz(data.quiz);#}
+{#            } else {#}
+{#                document.getElementById('quiz-content').innerHTML =#}
+{#                    '<div class="alert alert-danger">Error: ' + data.error + '</div>';#}
+{#            }#}
+{#        })#}
+{#        .catch(error => {#}
+{#            document.getElementById('quiz-loading').style.display = 'none';#}
+{#            document.getElementById('quiz-content').innerHTML =#}
+{#                '<div class="alert alert-danger">Error generating quiz</div>';#}
+{#        });#}
+{#    });#}
+{##}
+{#    // Generate Notes#}
+{#    document.getElementById('generate-notes-btn')?.addEventListener('click', function() {#}
+{#        const btn = this;#}
+{#        const originalText = btn.innerHTML;#}
+{##}
+{#        btn.disabled = true;#}
+{#        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';#}
+{##}
+{#        document.getElementById('notes-content').querySelector('.text-center').style.display = 'none';#}
+{#        document.getElementById('notes-loading').style.display = 'block';#}
+{##}
+{#        fetch('{% url "generate_episode_notes" episode.id %}', {#}
+{#            method: 'POST',#}
+{#            headers: {#}
+{#                'X-CSRFToken': '{{ csrf_token }}',#}
+{#                'Content-Type': 'application/json',#}
+{#            },#}
+{#        })#}
+{#        .then(response => response.json())#}
+{#        .then(data => {#}
+{#            document.getElementById('notes-loading').style.display = 'none';#}
+{##}
+{#            if (data.success) {#}
+{#                document.getElementById('notes-text').innerHTML =#}
+{#                    '<div class="alert alert-success">' + data.notes.replace(/\n/g, '<br>') + '</div>';#}
+{#                document.getElementById('notes-text').style.display = 'block';#}
+{#                document.getElementById('notes-content').querySelector('.text-center').style.display = 'none';#}
+{#            } else {#}
+{#                document.getElementById('notes-content').innerHTML =#}
+{#                    '<div class="alert alert-danger">Error: ' + data.error + '</div>';#}
+{#            }#}
+{#        })#}
+{#        .catch(error => {#}
+{#            document.getElementById('notes-loading').style.display = 'none';#}
+{#            document.getElementById('notes-content').innerHTML =#}
+{#                '<div class="alert alert-danger">Error generating notes</div>';#}
+{#        });#}
+{#    });#}
+{##}
+{#    // Display Quiz#}
+{#    function displayQuiz(quiz) {#}
+{#        let quizHtml = '<div class="quiz-container">';#}
+{##}
+{#        quiz.questions.forEach((question, index) => {#}
+{#            quizHtml += `#}
+{#                <div class="quiz-question">#}
+{#                    <h5>Question ${index + 1}</h5>#}
+{#                    <p class="mb-3">${question.question}</p>#}
+{#                    <div class="quiz-answers" data-question-id="${question.id}">#}
+{#            `;#}
+{##}
+{#            question.answers.forEach((answer, answerIndex) => {#}
+{#                quizHtml += `#}
+{#                    <div class="quiz-answer border rounded p-3 mb-2" onclick="selectAnswer(this, ${answer.is_correct})" data-correct="${answer.is_correct}">#}
+{#                        <strong>${String.fromCharCode(65 + answerIndex)}.</strong> ${answer.text}#}
+{#                    </div>#}
+{#                `;#}
+{#            });#}
+{##}
+{#            quizHtml += '</div></div>';#}
+{#        });#}
+{##}
+{#        quizHtml += '</div>';#}
+{#        document.getElementById('quiz-content').innerHTML = quizHtml;#}
+{#    }#}
+{##}
+{#    // Handle quiz answer selection#}
+{#    function selectAnswer(element, isCorrect) {#}
+{#        const questionDiv = element.parentElement;#}
+{#        const answers = questionDiv.querySelectorAll('.quiz-answer');#}
+{##}
+{#        // Disable all answers in this question#}
+{#        answers.forEach(answer => {#}
+{#            answer.style.pointerEvents = 'none';#}
+{#            if (answer.dataset.correct === 'true') {#}
+{#                answer.classList.add('correct');#}
+{#            } else {#}
+{#                answer.classList.add('incorrect');#}
+{#            }#}
+{#        });#}
+{#    }#}
+{##}
+{#    function showVideoError() {#}
+{#        document.querySelector('.video-container').style.display = 'none';#}
+{#        document.getElementById('video-error').style.display = 'block';#}
+{#    }#}
+{##}
+{#    function retryEmbed() {#}
+{#        const iframe = document.querySelector('.video-container iframe');#}
+{#        const originalSrc = iframe.src;#}
+{##}
+{#        // Try without origin parameter#}
+{#        const newSrc = originalSrc.replace(/&origin=[^&]*/, '');#}
+{#        iframe.src = newSrc;#}
+{##}
+{#        document.querySelector('.video-container').style.display = 'block';#}
+{#        document.getElementById('video-error').style.display = 'none';#}
+{#    }#}
+{##}
+{#    function checkVideoLoad() {#}
+{#        const iframe = document.querySelector('.video-container iframe');#}
+{#        try {#}
+{#            // This is a simple check - if the iframe is still there and visible, assume it's working#}
+{#            if (iframe && iframe.offsetHeight > 0) {#}
+{#                console.log('Video appears to be loading correctly');#}
+{#            }#}
+{#        } catch (e) {#}
+{#            console.log('Video load check failed:', e);#}
+{#        }#}
+{#    }#}
+{##}
+{#    // Alternative: Add a "Watch on YouTube" button that's always visible#}
+{#    function openInYouTube() {#}
+{#        window.open('{{ episode.youtube_video_url }}', '_blank');#}
+{#    }#}
+{#</script>#}
+{#{% endblock %}#}
+{#{% endblock %}#}
+
+
+<!-- templates/courses/episode_detail.html -->
+{% extends 'base.html' %}
+
+{% block title %}{{ episode.title }} - {{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Video Content -->
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-body p-0">
+                    {% if episode.youtube_video_id %}
+                        <div class="video-container">
+                            <iframe
+                                src="https://www.youtube.com/embed/{{ episode.youtube_video_id }}?autoplay=0&rel=0&modestbranding=1&fs=1&cc_load_policy=1&iv_load_policy=3&showinfo=0&html5=1&h1=en&origin=http://{{ request.get_host }}"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen
+                                onerror="showVideoError()">
+                            </iframe>
+                        </div>
+
+                        <!-- Fallback options if embed fails -->
+                        <div id="video-error" style="display: none;" class="text-center p-4 bg-light border rounded">
+                            <i class="fab fa-youtube fa-3x text-danger mb-3"></i>
+                            <h5>Video Embedding Restricted</h5>
+                            <p class="text-muted mb-3">This video cannot be embedded, but you can watch it directly on YouTube.</p>
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a href="{{ episode.youtube_video_url }}" target="_blank" class="btn btn-danger">
+                                    <i class="fab fa-youtube me-2"></i>
+                                    Watch on YouTube
+                                </a>
+                                <button onclick="retryEmbed()" class="btn btn-outline-primary">
+                                    <i class="fas fa-redo me-2"></i>
+                                    Retry Embed
+                                </button>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="text-center p-5 bg-light">
+                            <i class="fas fa-video-slash fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">Video not available</h5>
+                            <p class="text-muted">
+                                Search query: "{{ episode.youtube_search_query }}"
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Episode Info -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h2 class="h4 mb-2">{{ episode.title }}</h2>
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-folder me-1"></i>
+                                {{ chapter.title }}
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            <small class="text-muted">
+                                Episode {{ current_index }} of {{ total_episodes }}
+                            </small>
+                        </div>
+                    </div>
+
+                    {% if episode.youtube_video_title %}
+                        <div class="alert alert-light border-orange">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-2">
+                                        <i class="fab fa-youtube text-danger me-2"></i>
+                                        YouTube Video
+                                    </h6>
+                                    <p class="mb-2">{{ episode.youtube_video_title }}</p>
+                                    {% if episode.view_count or episode.like_count %}
+                                        <div class="d-flex gap-3">
+                                            {% if episode.view_count %}
+                                                <small class="text-muted">
+                                                    <i class="fas fa-eye me-1"></i>
+                                                    {{ episode.view_count|floatformat:0 }} views
+                                                </small>
+                                            {% endif %}
+                                            {% if episode.like_count %}
+                                                <small class="text-muted">
+                                                    <i class="fas fa-thumbs-up me-1"></i>
+                                                    {{ episode.like_count|floatformat:0 }} likes
+                                                </small>
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <a href="{{ episode.youtube_video_url }}" target="_blank" class="btn btn-danger btn-sm">
+                                        <i class="fab fa-youtube me-1"></i>
+                                        Open in YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- Progress Bar -->
+                    <div class="progress mb-3" style="height: 8px;">
+                        <div class="progress-bar"
+                             style="width: {{ current_index|floatformat:0 }}%"
+                             aria-valuenow="{{ current_index }}"
+                             aria-valuemin="0"
+                             aria-valuemax="{{ total_episodes }}">
+                        </div>
+                    </div>
+                    <small class="text-muted">
+                        Progress: {{ current_index }} / {{ total_episodes }} episodes completed
+                    </small>
+                </div>
+            </div>
+
+            <!-- FEATURES: Summary, Quiz, and Notes (with subscription paywall) -->
+            {% if episode.youtube_video_id %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="episodeTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="summary-tab" data-bs-toggle="tab" data-bs-target="#summary" type="button" role="tab">
+                                <i class="fas fa-file-text me-2"></i>
+                                Summary
+                                {% if not has_active_subscription %}
+                                    <i class="fas fa-crown text-warning ms-1"></i>
+                                {% endif %}
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="quiz-tab" data-bs-toggle="tab" data-bs-target="#quiz" type="button" role="tab">
+                                <i class="fas fa-question-circle me-2"></i>
+                                Quiz
+                                {% if not has_active_subscription %}
+                                    <i class="fas fa-crown text-warning ms-1"></i>
+                                {% endif %}
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes" type="button" role="tab">
+                                <i class="fas fa-sticky-note me-2"></i>
+                                Notes
+                                {% if not has_active_subscription %}
+                                    <i class="fas fa-crown text-warning ms-1"></i>
+                                {% endif %}
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content" id="episodeTabContent">
+                        <!-- Summary Tab -->
+                        <div class="tab-pane fade show active" id="summary" role="tabpanel">
+                            {% if has_active_subscription %}
+                                <div id="summary-content">
+                                    {% if has_transcript %}
+                                        <div id="summary-text">
+                                            <p>Loading summary...</p>
+                                        </div>
+                                    {% else %}
+                                        <div class="text-center">
+                                            <i class="fas fa-file-text fa-3x text-muted mb-3"></i>
+                                            <h5>Generate Video Summary</h5>
+                                            <p class="text-muted mb-3">Get an AI-generated summary of this video's content</p>
+                                            <button id="generate-summary-btn" class="btn btn-primary">
+                                                <i class="fas fa-magic me-2"></i>
+                                                Generate Summary
+                                            </button>
+                                        </div>
+                                    {% endif %}
+                                    <div id="summary-loading" style="display: none;" class="text-center">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-3">Generating summary...</p>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <!-- Premium Required Message for Summary -->
+                                <div class="premium-required text-center p-4">
+                                    <div class="premium-lock-icon mb-3">
+                                        <i class="fas fa-crown fa-4x text-warning"></i>
+                                    </div>
+                                    <h4 class="text-primary mb-3">Premium Feature</h4>
+                                    <p class="text-muted mb-4">AI-powered video summaries are available with a Premium subscription. Get key insights and takeaways from each episode.</p>
+                                    <div class="premium-benefits mb-4">
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>AI-generated summaries</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Interactive quizzes</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Study notes</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited courses</li>
+                                        </ul>
+                                    </div>
+                                    <a href="{% url 'create_checkout_session' %}" class="btn btn-warning btn-lg">
+                                        <i class="fas fa-crown me-2"></i>
+                                        Upgrade to Premium
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Quiz Tab -->
+                        <div class="tab-pane fade" id="quiz" role="tabpanel">
+                            {% if has_active_subscription %}
+                                <div id="quiz-content">
+                                    {% if has_quiz %}
+                                        <div id="quiz-questions">
+                                            <p>Loading quiz...</p>
+                                        </div>
+                                    {% else %}
+                                        <div class="text-center">
+                                            <i class="fas fa-question-circle fa-3x text-muted mb-3"></i>
+                                            <h5>Test Your Knowledge</h5>
+                                            <p class="text-muted mb-3">Take a quiz based on this video's content</p>
+                                            <button id="generate-quiz-btn" class="btn btn-success">
+                                                <i class="fas fa-brain me-2"></i>
+                                                Generate Quiz
+                                            </button>
+                                        </div>
+                                    {% endif %}
+                                    <div id="quiz-loading" style="display: none;" class="text-center">
+                                        <div class="spinner-border text-success" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-3">Generating quiz...</p>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <!-- Premium Required Message for Quiz -->
+                                <div class="premium-required text-center p-4">
+                                    <div class="premium-lock-icon mb-3">
+                                        <i class="fas fa-crown fa-4x text-warning"></i>
+                                    </div>
+                                    <h4 class="text-primary mb-3">Premium Feature</h4>
+                                    <p class="text-muted mb-4">Test your knowledge with AI-generated quizzes based on video content. Perfect for reinforcing learning!</p>
+                                    <div class="quiz-preview mb-4">
+                                        <div class="card bg-light">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Sample Quiz Question</h6>
+                                                <p class="card-text">What is the main concept explained in this video?</p>
+                                                <div class="quiz-options">
+                                                    <div class="form-check disabled">
+                                                        <input class="form-check-input" type="radio" disabled>
+                                                        <label class="form-check-label text-muted">Option A</label>
+                                                    </div>
+                                                    <div class="form-check disabled">
+                                                        <input class="form-check-input" type="radio" disabled>
+                                                        <label class="form-check-label text-muted">Option B</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="{% url 'create_checkout_session' %}" class="btn btn-warning btn-lg">
+                                        <i class="fas fa-crown me-2"></i>
+                                        Unlock Quizzes
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Notes Tab -->
+                        <div class="tab-pane fade" id="notes" role="tabpanel">
+                            {% if has_active_subscription %}
+                                <div id="notes-content">
+                                    <div class="text-center">
+                                        <i class="fas fa-sticky-note fa-3x text-muted mb-3"></i>
+                                        <h5>Study Notes</h5>
+                                        <p class="text-muted mb-3">Get structured study notes from this video</p>
+                                        <button id="generate-notes-btn" class="btn btn-info">
+                                            <i class="fas fa-book me-2"></i>
+                                            Generate Notes
+                                        </button>
+                                    </div>
+                                    <div id="notes-loading" style="display: none;" class="text-center">
+                                        <div class="spinner-border text-info" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-3">Generating notes...</p>
+                                    </div>
+                                    <div id="notes-text" style="display: none;"></div>
+                                </div>
+                            {% else %}
+                                <!-- Premium Required Message for Notes -->
+                                <div class="premium-required text-center p-4">
+                                    <div class="premium-lock-icon mb-3">
+                                        <i class="fas fa-crown fa-4x text-warning"></i>
+                                    </div>
+                                    <h4 class="text-primary mb-3">Premium Feature</h4>
+                                    <p class="text-muted mb-4">Get comprehensive study notes with key points, definitions, and structured learning materials.</p>
+                                    <div class="notes-preview mb-4">
+                                        <div class="card bg-light">
+                                            <div class="card-body text-start">
+                                                <h6 class="card-title">Sample Study Notes</h6>
+                                                <ul class="text-muted">
+                                                    <li>Key concept overview</li>
+                                                    <li>Important definitions</li>
+                                                    <li>Step-by-step processes</li>
+                                                    <li>Examples and use cases</li>
+                                                    <li>Further reading suggestions</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="{% url 'create_checkout_session' %}" class="btn btn-warning btn-lg">
+                                        <i class="fas fa-crown me-2"></i>
+                                        Get Study Notes
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Navigation -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            {% if prev_episode %}
+                                <a href="{% url 'episode_detail' prev_episode.id %}" class="btn btn-outline-primary">
+                                    <i class="fas fa-chevron-left me-2"></i>
+                                    Previous Episode
+                                </a>
+                            {% endif %}
+                        </div>
+                        <div class="col-6 text-end">
+                            {% if next_episode %}
+                                <a href="{% url 'episode_detail' next_episode.id %}" class="btn btn-primary">
+                                    Next Episode
+                                    <i class="fas fa-chevron-right ms-2"></i>
+                                </a>
+                            {% else %}
+                                <span class="btn btn-success">
+                                    <i class="fas fa-check me-2"></i>
+                                    Course Complete!
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar - Course Navigation -->
+        <div class="col-lg-4">
+            <div class="sidebar">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list me-2 text-orange"></i>
+                        Course Content
+                    </h5>
+                    <a href="{% url 'course_detail' course.id %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-eye me-1"></i>
+                        Overview
+                    </a>
+                </div>
+
+                <!-- Course Progress -->
+                <div class="card mb-4 bg-light">
+                    <div class="card-body text-center">
+                        <h6 class="text-orange">{{ course.title }}</h6>
+                        <div class="progress mb-2" style="height: 10px;">
+                            <div class="progress-bar"
+                                 style="width: {{ progress_percentage }}%">
+                            </div>
+                        </div>
+                        <small class="text-muted">
+                            {{ progress_percentage|floatformat:0 }}% Complete
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Chapter & Episode List -->
+                {% for chapter in course.chapters.all %}
+                    <div class="mb-3">
+                        <h6 class="text-muted mb-2">
+                            <i class="fas fa-folder me-1"></i>
+                            {{ chapter.title }}
+                        </h6>
+                        {% for ep in chapter.episodes.all %}
+                            <div class="episode-nav-item mb-2">
+                                <a href="{% url 'episode_detail' ep.id %}"
+                                   class="d-block p-2 text-decoration-none rounded {% if ep.id == episode.id %}bg-primary text-white{% else %}bg-white text-dark{% endif %}">
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-2">
+                                            {% if ep.id == episode.id %}
+                                                <i class="fas fa-play-circle text-orange"></i>
+                                            {% else %}
+                                                <i class="far fa-play-circle text-muted"></i>
+                                            {% endif %}
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="fw-bold" style="font-size: 0.9rem;">
+                                                {{ ep.title|truncatechars:40 }}
+                                            </div>
+                                            {% if ep.youtube_video_title %}
+                                                <small class="{% if ep.id == episode.id %}text-light{% else %}text-muted{% endif %}">
+                                                    {{ ep.youtube_video_title|truncatechars:35 }}
+                                                </small>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .episode-nav-item a:hover {
+        background-color: #f8f9fa !important;
+        color: var(--dark-gray) !important;
+    }
+
+    .episode-nav-item a.bg-primary:hover {
+        background-color: var(--primary-blue) !important;
+        color: white !important;
+    }
+
+    .video-container {
+        background: #000;
+    }
+
+    .quiz-question {
+        margin-bottom: 2rem;
+    }
+
+    .quiz-answer {
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .quiz-answer:hover {
+        background-color: #f8f9fa;
+    }
+
+    .quiz-answer.correct {
+        background-color: #d4edda;
+        border-color: #28a745;
+    }
+
+    .quiz-answer.incorrect {
+        background-color: #f8d7da;
+        border-color: #dc3545;
+    }
+
+    /* Premium Paywall Styles */
+    .premium-required {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: 15px;
+        margin: 20px 0;
+    }
+
+    .premium-lock-icon {
+        position: relative;
+    }
+
+    .premium-lock-icon .fa-crown {
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 0 0 10px #ffc107, 0 0 20px #ffc107, 0 0 30px #ffc107;
+        }
+        to {
+            text-shadow: 0 0 20px #ffc107, 0 0 30px #ffc107, 0 0 40px #ffc107;
+        }
+    }
+
+    .premium-benefits li {
+        padding: 5px 0;
+        font-size: 1rem;
+    }
+
+    .quiz-preview .card,
+    .notes-preview .card {
+        opacity: 0.7;
+        border: 2px dashed #dee2e6;
+    }
+
+    .form-check.disabled {
+        opacity: 0.6;
+    }
+
+    .nav-link .fa-crown {
+        font-size: 0.8em;
+    }
+
+    @media (max-width: 991.98px) {
+        .sidebar {
+            margin-top: 2rem;
+        }
+    }
+</style>
+
+{% block scripts %}
+<script>
+    // Auto-advance to next episode (optional)
+    // You can add functionality here to mark episodes as completed
+    // and automatically advance to the next episode
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mark current episode as viewed
+        console.log('Viewing episode: {{ episode.title }}');
+
+        // Check if video loads properly
+        const iframe = document.querySelector('.video-container iframe');
+        if (iframe) {
+            // Set a timeout to check if video loads
+            setTimeout(function() {
+                checkVideoLoad();
+            }, 3000);
+        }
+
+        // Only load content if user has subscription
+        {% if has_active_subscription %}
+            // Load existing content
+            loadExistingSummary();
+            loadExistingQuiz();
+        {% endif %}
+    });
+
+    {% if has_active_subscription %}
+    // Load existing summary if available
+    function loadExistingSummary() {
+        {% if has_transcript %}
+        fetch('{% url "get_episode_summary" episode.id %}')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('summary-text').innerHTML =
+                        '<div class="alert alert-info">' + data.summary + '</div>';
+                }
+            });
+        {% endif %}
+    }
+
+    // Load existing quiz if available
+    function loadExistingQuiz() {
+        {% if has_quiz %}
+        fetch('{% url "get_episode_quiz" episode.id %}')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayQuiz(data.quiz);
+                }
+            });
+        {% endif %}
+    }
+
+    // Generate Summary
+    document.getElementById('generate-summary-btn')?.addEventListener('click', function() {
+        const btn = this;
+        const originalText = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+
+        document.getElementById('summary-content').querySelector('.text-center').style.display = 'none';
+        document.getElementById('summary-loading').style.display = 'block';
+
+        fetch('{% url "generate_episode_summary" episode.id %}', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('summary-loading').style.display = 'none';
+
+            if (data.success) {
+                document.getElementById('summary-content').innerHTML =
+                    '<div class="alert alert-info">' + data.summary + '</div>';
+            } else {
+                document.getElementById('summary-content').innerHTML =
+                    '<div class="alert alert-danger">Error: ' + data.error + '</div>';
+            }
+        })
+        .catch(error => {
+            document.getElementById('summary-loading').style.display = 'none';
+            document.getElementById('summary-content').innerHTML =
+                '<div class="alert alert-danger">Error generating summary</div>';
+        });
+    });
+
+    // Generate Quiz
+    document.getElementById('generate-quiz-btn')?.addEventListener('click', function() {
+        const btn = this;
+        const originalText = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+
+        document.getElementById('quiz-content').querySelector('.text-center').style.display = 'none';
+        document.getElementById('quiz-loading').style.display = 'block';
+
+        fetch('{% url "generate_episode_quiz" episode.id %}', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('quiz-loading').style.display = 'none';
+
+            if (data.success) {
+                displayQuiz(data.quiz);
+            } else {
+                document.getElementById('quiz-content').innerHTML =
+                    '<div class="alert alert-danger">Error: ' + data.error + '</div>';
+            }
+        })
+        .catch(error => {
+            document.getElementById('quiz-loading').style.display = 'none';
+            document.getElementById('quiz-content').innerHTML =
+                '<div class="alert alert-danger">Error generating quiz</div>';
+        });
+    });
+
+    // Generate Notes
+    document.getElementById('generate-notes-btn')?.addEventListener('click', function() {
+        const btn = this;
+        const originalText = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating...';
+
+        document.getElementById('notes-content').querySelector('.text-center').style.display = 'none';
+        document.getElementById('notes-loading').style.display = 'block';
+
+        fetch('{% url "generate_episode_notes" episode.id %}', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}',
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('notes-loading').style.display = 'none';
+
+            if (data.success) {
+                document.getElementById('notes-text').innerHTML =
+                    '<div class="alert alert-success">' + data.notes.replace(/\n/g, '<br>') + '</div>';
+                document.getElementById('notes-text').style.display = 'block';
+                document.getElementById('notes-content').querySelector('.text-center').style.display = 'none';
+            } else {
+                document.getElementById('notes-content').innerHTML =
+                    '<div class="alert alert-danger">Error: ' + data.error + '</div>';
+            }
+        })
+        .catch(error => {
+            document.getElementById('notes-loading').style.display = 'none';
+            document.getElementById('notes-content').innerHTML =
+                '<div class="alert alert-danger">Error generating notes</div>';
+        });
+    });
+
+    // Display Quiz
+    function displayQuiz(quiz) {
+        let quizHtml = '<div class="quiz-container">';
+
+        quiz.questions.forEach((question, index) => {
+            quizHtml += `
+                <div class="quiz-question">
+                    <h5>Question ${index + 1}</h5>
+                    <p class="mb-3">${question.question}</p>
+                    <div class="quiz-answers" data-question-id="${question.id}">
+            `;
+
+            question.answers.forEach((answer, answerIndex) => {
+                quizHtml += `
+                    <div class="quiz-answer border rounded p-3 mb-2" onclick="selectAnswer(this, ${answer.is_correct})" data-correct="${answer.is_correct}">
+                        <strong>${String.fromCharCode(65 + answerIndex)}.</strong> ${answer.text}
+                    </div>
+                `;
+            });
+
+            quizHtml += '</div></div>';
+        });
+
+        quizHtml += '</div>';
+        document.getElementById('quiz-content').innerHTML = quizHtml;
+    }
+
+    // Handle quiz answer selection
+    function selectAnswer(element, isCorrect) {
+        const questionDiv = element.parentElement;
+        const answers = questionDiv.querySelectorAll('.quiz-answer');
+
+        // Disable all answers in this question
+        answers.forEach(answer => {
+            answer.style.pointerEvents = 'none';
+            if (answer.dataset.correct === 'true') {
+                answer.classList.add('correct');
+            } else {
+                answer.classList.add('incorrect');
+            }
+        });
+    }
+    {% endif %}
+
+    function showVideoError() {
+        document.querySelector('.video-container').style.display = 'none';
+        document.getElementById('video-error').style.display = 'block';
+    }
+
+    function retryEmbed() {
+        const iframe = document.querySelector('.video-container iframe');
+        const originalSrc = iframe.src;
+
+        // Try without origin parameter
+        const newSrc = originalSrc.replace(/&origin=[^&]*/, '');
+        iframe.src = newSrc;
+
+        document.querySelector('.video-container').style.display = 'block';
+        document.getElementById('video-error').style.display = 'none';
+    }
+
+    function checkVideoLoad() {
+        const iframe = document.querySelector('.video-container iframe');
+        try {
+            // This is a simple check - if the iframe is still there and visible, assume it's working
+            if (iframe && iframe.offsetHeight > 0) {
+                console.log('Video appears to be loading correctly');
+            }
+        } catch (e) {
+            console.log('Video load check failed:', e);
+        }
+    }
+
+    // Alternative: Add a "Watch on YouTube" button that's always visible
+    function openInYouTube() {
+        window.open('{{ episode.youtube_video_url }}', '_blank');
+    }
+</script>
+{% endblock %}
+{% endblock %}

@@ -1,0 +1,304 @@
+{#<!-- templates/courses/course_detail.html -->#}
+{#{% extends 'base.html' %}#}
+{##}
+{#{% block title %}{{ course.title }}{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#<!-- Course Hero Section -->#}
+{#<div class="hero-section">#}
+{#    <div class="container">#}
+{#        <div class="row align-items-center">#}
+{#            <div class="col-lg-8">#}
+{#                <h1 class="display-4 fw-bold mb-3">{{ course.title }}</h1>#}
+{#                <p class="lead mb-4">#}
+{#                    Master {{ course.subject }} with this {{ course.level|lower }} level course designed to take {{ course.length }}.#}
+{#                </p>#}
+{#                <div class="d-flex flex-wrap gap-3 mb-4">#}
+{#                    <span class="stats-badge">#}
+{#                        <i class="fas fa-signal me-1"></i>{{ course.level }}#}
+{#                    </span>#}
+{#                    <span class="stats-badge">#}
+{#                        <i class="fas fa-clock me-1"></i>{{ course.length }}#}
+{#                    </span>#}
+{#                    <span class="stats-badge">#}
+{#                        <i class="fas fa-list me-1"></i>{{ chapters.count }} Chapters#}
+{#                    </span>#}
+{#                    <span class="stats-badge">#}
+{#                        <i class="fas fa-play me-1"></i>{{ total_episodes }} Episodes#}
+{#                    </span>#}
+{#                </div>#}
+{#                {% if chapters %}#}
+{#                    <a href="{% url 'episode_detail' chapters.0.episodes.first.id %}" class="btn btn-primary btn-lg">#}
+{#                        <i class="fas fa-play me-2"></i>Start Learning#}
+{#                    </a>#}
+{#                {% endif %}#}
+{#            </div>#}
+{#            <div class="col-lg-4">#}
+{#                <div class="card">#}
+{#                    <div class="card-body text-center">#}
+{#                        <i class="fas fa-graduation-cap fa-4x text-orange mb-3"></i>#}
+{#                        <h5>Ready to Learn?</h5>#}
+{#                        <p class="text-muted">{{ total_episodes }} video lessons waiting for you</p>#}
+{#                        <div class="progress mb-3">#}
+{#                            <div class="progress-bar" style="width: 0%"></div>#}
+{#                        </div>#}
+{#                        <small class="text-muted">0% Complete</small>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{##}
+{#<!-- Course Content -->#}
+{#<div class="container mb-5">#}
+{#    <div class="row">#}
+{#        <div class="col-12">#}
+{#            <h2 class="mb-4">#}
+{#                <i class="fas fa-list-alt me-2 text-orange"></i>#}
+{#                Course Content#}
+{#            </h2>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    {% for chapter in chapters %}#}
+{#        <div class="card chapter-card mb-4">#}
+{#            <div class="card-header">#}
+{#                <h4 class="mb-0">#}
+{#                    <i class="fas fa-folder me-2"></i>#}
+{#                    Chapter {{ forloop.counter }}: {{ chapter.title }}#}
+{#                    <span class="float-end">#}
+{#                        <small>{{ chapter.episodes.count }} episodes</small>#}
+{#                    </span>#}
+{#                </h4>#}
+{#            </div>#}
+{#            <div class="card-body p-0">#}
+{#                {% for episode in chapter.episodes.all %}#}
+{#                    <div class="episode-item p-3">#}
+{#                        <div class="row align-items-center">#}
+{#                            <div class="col-md-8">#}
+{#                                <h6 class="mb-1 text-dark">#}
+{#                                    <i class="fas fa-play-circle me-2 text-orange"></i>#}
+{#                                    {{ episode.title }}#}
+{#                                </h6>#}
+{#                                {% if episode.youtube_video_title %}#}
+{#                                    <small class="text-secondary">#}
+{#                                        <i class="fab fa-youtube me-1"></i>#}
+{#                                        {{ episode.youtube_video_title|truncatechars:60 }}#}
+{#                                    </small>#}
+{#                                {% endif %}#}
+{#                            </div>#}
+{#                            <div class="col-md-4 text-end">#}
+{#                                {% if episode.view_count %}#}
+{#                                    <small class="text-secondary me-3">#}
+{#                                        <i class="fas fa-eye me-1"></i>#}
+{#                                        {{ episode.view_count|floatformat:0 }} views#}
+{#                                    </small>#}
+{#                                {% endif %}#}
+{#                                <a href="{% url 'episode_detail' episode.id %}" class="btn btn-outline-primary btn-sm">#}
+{#                                    <i class="fas fa-play me-1"></i>Watch#}
+{#                                </a>#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                {% endfor %}#}
+{#            </div>#}
+{#        </div>#}
+{#    {% empty %}#}
+{#        <div class="col-12">#}
+{#            <div class="alert alert-info text-center">#}
+{#                <i class="fas fa-info-circle me-2"></i>#}
+{#                No content available yet. Please try generating the course again.#}
+{#            </div>#}
+{#        </div>#}
+{#    {% endfor %}#}
+{##}
+{#    <!-- Course Stats -->#}
+{#    <div class="row mt-5">#}
+{#        <div class="col-md-3">#}
+{#            <div class="card text-center">#}
+{#                <div class="card-body">#}
+{#                    <i class="fas fa-book fa-2x text-orange mb-2"></i>#}
+{#                    <h5>{{ chapters.count }}</h5>#}
+{#                    <small class="text-muted">Chapters</small>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#        <div class="col-md-3">#}
+{#            <div class="card text-center">#}
+{#                <div class="card-body">#}
+{#                    <i class="fas fa-video fa-2x text-orange mb-2"></i>#}
+{#                    <h5>{{ total_episodes }}</h5>#}
+{#                    <small class="text-muted">Episodes</small>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#        <div class="col-md-3">#}
+{#            <div class="card text-center">#}
+{#                <div class="card-body">#}
+{#                    <i class="fas fa-clock fa-2x text-orange mb-2"></i>#}
+{#                    <h5>{{ course.length }}</h5>#}
+{#                    <small class="text-muted">Duration</small>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#        <div class="col-md-3">#}
+{#            <div class="card text-center">#}
+{#                <div class="card-body">#}
+{#                    <i class="fas fa-signal fa-2x text-orange mb-2"></i>#}
+{#                    <h5>{{ course.level }}</h5>#}
+{#                    <small class="text-muted">Level</small>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Action Buttons -->#}
+{#    <div class="text-center mt-5">#}
+{#        <a href="{% url 'course_generator_form' %}" class="btn btn-outline-primary me-3">#}
+{#            <i class="fas fa-plus me-2"></i>Create Another Course#}
+{#        </a>#}
+{#        {% if chapters %}#}
+{#            <a href="{% url 'episode_detail' chapters.0.episodes.first.id %}" class="btn btn-primary">#}
+{#                <i class="fas fa-play me-2"></i>Start Learning Now#}
+{#            </a>#}
+{#        {% endif %}#}
+{#    </div>#}
+{#</div>#}
+{#{% endblock %}#}
+
+
+
+
+
+
+
+
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} | reAlIzed{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white text-center mb-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold">{{ course.title }}</h1>
+        <p class="lead mt-3">
+            Master <strong>{{ course.subject }}</strong> with this {{ course.level|lower }} level course. Takes ~{{ course.length }} to complete.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-4 mb-4">
+            <span class="stats-badge"><i class="fas fa-signal me-1"></i>{{ course.level }}</span>
+            <span class="stats-badge"><i class="fas fa-clock me-1"></i>{{ course.length }}</span>
+            <span class="stats-badge"><i class="fas fa-list me-1"></i>{{ chapters.count }} Chapters</span>
+            <span class="stats-badge"><i class="fas fa-play me-1"></i>{{ total_episodes }} Episodes</span>
+        </div>
+        {% if chapters %}
+            <a href="{% url 'episode_detail' chapters.0.episodes.first.id %}" class="btn btn-primary btn-lg mt-2">
+                <i class="fas fa-play me-2"></i>Start Learning
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Course Content -->
+<div class="container">
+    <h2 class="mb-4 text-white text-center">
+        <i class="fas fa-list-alt me-2 text-warning"></i>Course Content
+    </h2>
+
+    {% for chapter in chapters %}
+        <div class="card chapter-card bg-white text-dark mb-4 shadow">
+            <div class="card-header bg-transparent">
+                <h5 class="mb-0">
+                    <i class="fas fa-folder me-2 text-orange"></i> Chapter {{ forloop.counter }}: {{ chapter.title }}
+                    <span class="float-end text-muted small">{{ chapter.episodes.count }} episodes</span>
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                {% for episode in chapter.episodes.all %}
+                    <div class="episode-item p-3 border-bottom">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="mb-1">
+                                    <i class="fas fa-play-circle me-2 text-orange"></i>{{ episode.title }}
+                                </h6>
+                                {% if episode.youtube_video_title %}
+                                    <small class="text-muted d-block">
+                                        <i class="fab fa-youtube me-1"></i>{{ episode.youtube_video_title|truncatechars:60 }}
+                                    </small>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-4 text-end">
+                                {% if episode.view_count %}
+                                    <small class="text-muted me-3">
+                                        <i class="fas fa-eye me-1"></i>{{ episode.view_count|floatformat:0 }} views
+                                    </small>
+                                {% endif %}
+                                <a href="{% url 'episode_detail' episode.id %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-play me-1"></i>Watch
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info text-center text-white bg-transparent border-light">
+            <i class="fas fa-info-circle me-2"></i> No content available yet. Try generating again.
+        </div>
+    {% endfor %}
+
+    <!-- Course Stats -->
+    <div class="row text-center mt-5">
+        <div class="col-md-3 mb-3">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <i class="fas fa-book fa-2x text-orange mb-2"></i>
+                    <h5>{{ chapters.count }}</h5>
+                    <small class="text-muted">Chapters</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <i class="fas fa-video fa-2x text-orange mb-2"></i>
+                    <h5>{{ total_episodes }}</h5>
+                    <small class="text-muted">Episodes</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <i class="fas fa-clock fa-2x text-orange mb-2"></i>
+                    <h5>{{ course.length }}</h5>
+                    <small class="text-muted">Duration</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <i class="fas fa-signal fa-2x text-orange mb-2"></i>
+                    <h5>{{ course.level }}</h5>
+                    <small class="text-muted">Level</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center my-5">
+        <a href="{% url 'course_generator_form' %}" class="btn btn-outline-light me-3">
+            <i class="fas fa-plus me-2"></i>Create Another Course
+        </a>
+        {% if chapters %}
+            <a href="{% url 'episode_detail' chapters.0.episodes.first.id %}" class="btn btn-primary">
+                <i class="fas fa-play me-2"></i>Start Learning Now
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

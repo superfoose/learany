@@ -1,0 +1,57 @@
+<!-- templates/landing.html -->
+{% extends 'base.html' %}
+
+{% block title %}reAlIze{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">reAlIze</h1>
+        <p class="lead mb-4">Learn anything with our AI agent that generates courses</p>
+        <a href="{% url 'course_generator_form' %}" class="btn btn-primary">Get Started</a>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card p-4 h-100">
+                <i class="fas fa-bolt fa-2x text-orange mb-3"></i>
+                <h5 class="fw-bold">Builds course structure </h5>
+                <p>Our AI agent builds a full your course a full structure </p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card p-4 h-100">
+                <i class="fas fa-brain fa-2x text-orange mb-3"></i>
+                <h5 class="fw-bold">Finds videos for your course </h5>
+                <p> Our AI finds videos for you to learn from </p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card p-4 h-100">
+                <i class="fas fa-chart-line fa-2x text-orange mb-3"></i>
+                <h5 class="fw-bold">Maximize your learning with our tools </h5>
+                <p> Get premium to learn with our learning tools</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{#<section class="container my-5 text-center">#}
+{#    <div class="video-container mb-4">#}
+{#        {% comment %} Optional promo video (iframe) here {% endcomment %}#}
+{#    </div>#}
+{#    <p class="text-muted"> Video caption or callout text </p>#}
+{#</section>#}
+
+<section class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <h2 class="mb-4"> It's time to start learning!</h2>
+            <p class="mb-4">  Learn differently </p>
+            <a href="{% url 'course_generator_form' %}" class="btn btn-primary">Get Started</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
