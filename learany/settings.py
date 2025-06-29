@@ -204,7 +204,7 @@ SECRET_KEY = 'django-insecure-bop5!vkd)$r^0@)u^mn#521h12*i4(ssa-@2f!5%vx)fmkyeys
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['learany.onrender.com', 'learny.azurewebsites.net']
+ALLOWED_HOSTS = ['learany.onrender.com', 'learany.azurewebsites.net']
 
 # Add CSRF trusted origins - THIS FIXES THE ERROR
 CSRF_TRUSTED_ORIGINS = ['https://learany.onrender.com']
