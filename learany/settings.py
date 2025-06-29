@@ -32,6 +32,7 @@ SECRET_KEY = 'django-insecure-bop5!vkd)$r^0@)u^mn#521h12*i4(ssa-@2f!5%vx)fmkyeys
 DEBUG = True
 
 ALLOWED_HOSTS = ['learany.onrender.com']
+CSRF_TRUSTED_ORIGINS = ['https://learany.onrender.com']
 
 
 # Application definition
