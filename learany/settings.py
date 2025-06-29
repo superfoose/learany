@@ -206,14 +206,14 @@ DEBUG = True
 
 
 # ALLOWED_HOSTS = ['learany.onrender.com', 'learany.azurewebsites.net', 'learnany-eqemfxgmb5c6d6dm.israelcentral-01.azurewebsites.net']
-# ALLOWED_HOSTS = [
-#     'learany.onrender.com',
-#     'learany.azurewebsites.net',
-#     'learnany-eqemfxgmb5c6d6dm.israelcentral-01.azurewebsites.net',
-# ]
+ALLOWED_HOSTS = [
+    'learany.onrender.com',
+    'learany.azurewebsites.net',
+    'learnany-eqemfxgmb5c6d6dm.israelcentral-01.azurewebsites.net'
+]
 
 
-ALLOWED_HOSTS = ['*']
+# ALLOWED_HOSTS = ['*']
 
 # Add CSRF trusted origins - THIS FIXES THE ERROR
 CSRF_TRUSTED_ORIGINS = ['https://learany.onrender.com']
