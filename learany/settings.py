@@ -209,7 +209,9 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'learany.onrender.com',
     'learany.azurewebsites.net',
-    'learnany-eqemfxgmb5c6d6dm.israelcentral-01.azurewebsites.net'
+    'learnany-eqemfxgmb5c6d6dm.israelcentral-01.azurewebsites.net',
+    'localhost',  # Remove the :8000 port
+    '127.0.0.1'
 ]
 
 
