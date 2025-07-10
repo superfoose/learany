@@ -2,88 +2,200 @@
 
 {% block content %}
 <style>
-    .document-container {
+    .terms-container {
         max-width: 800px;
         margin: 2rem auto;
         background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
         padding: 2rem;
+        text-align: center;
+    }
+    .content {
+        padding: 2rem;
+    }
+    .document-section {
+        border: 1px solid #e9ecef;
         border-radius: 10px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin: 1.5rem 0;
+        overflow: hidden;
     }
-    .document-container h1 {
-        color: #667eea;
-        margin-bottom: 1rem;
-    }
-    .document-container h3 {
+    .document-header {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-bottom: 1px solid #e9ecef;
+        font-weight: bold;
         color: #495057;
-        margin-top: 2rem;
-        margin-bottom: 1rem;
     }
-    .document-container p {
+    .document-content {
+        padding: 1rem;
+        max-height: 300px;
+        overflow-y: auto;
+        font-size: 0.9rem;
         line-height: 1.6;
-        margin-bottom: 1rem;
     }
-    .document-container ul {
-        margin-bottom: 1rem;
+    .checkbox-container {
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 1rem 0;
     }
-    .document-container a {
-        color: #667eea;
-        text-decoration: none;
+    .btn-accept {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        color: white;
     }
-    .document-container a:hover {
-        text-decoration: underline;
+    .btn-accept:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        color: white;
+    }
+    .btn-accept:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    .form-check-input:checked {
+        background-color: #667eea;
+        border-color: #667eea;
     }
 </style>
 
-<div class="document-container">
-    <h1>🎓 Learnany – Terms of Use</h1>
-    <p><strong>Effective Date:</strong> July 10, 2025</p>
-    <p><strong>Project Number:</strong> 962538159292</p>
+<div class="terms-container">
+    <div class="header">
+        <h1>🎓 Welcome to Learnany!</h1>
+        <p class="mb-0">Please review and accept our Terms of Use and Privacy Policy to continue</p>
+    </div>
 
-    <p>Welcome to Learnany! By accessing or using our services, website, applications, or any other products (collectively, the "Service"), you are agreeing to these Terms of Use ("Terms") and to be bound by the YouTube Terms of Service, available at: https://www.youtube.com/t/terms.</p>
+    <div class="content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
 
-    <p>Please read these Terms carefully. If you do not agree to them, do not use the Service.</p>
+        <form method="post" id="termsForm">
+            {% csrf_token %}
 
-    <h3>1. Acceptance of YouTube Terms of Service</h3>
-    <p>By using Learnany, which utilizes YouTube API Services, you agree to be bound by the YouTube Terms of Service: <a href="https://www.youtube.com/t/terms" target="_blank">https://www.youtube.com/t/terms</a></p>
+            <!-- Terms of Use Section -->
+            <div class="document-section">
+                <div class="document-header">
+                    📋 Terms of Use
+                </div>
+                <div class="document-content">
+                    <h5>Learnany – Terms of Use</h5>
+                    <p><strong>Effective Date:</strong> July 10, 2025</p>
+                    <p><strong>Project Number:</strong> 962538159292</p>
 
-    <h3>2. Privacy Policy</h3>
-    <p>Learnany respects your privacy. Our Privacy Policy details how we collect, use, and protect your information, including information accessed via YouTube API Services.</p>
+                    <p>Welcome to Learnany! By accessing or using our services, website, applications, or any other products (collectively, the "Service"), you are agreeing to these Terms of Use ("Terms") and to be bound by the YouTube Terms of Service, available at: https://www.youtube.com/t/terms.</p>
 
-    <h3>3. YouTube API Disclosure</h3>
-    <p>Our Service uses YouTube API Services. By using Learnany, you also agree to be bound by the Google Privacy Policy: <a href="https://www.google.com/policies/privacy" target="_blank">https://www.google.com/policies/privacy</a></p>
+                    <h6>1. Acceptance of YouTube Terms of Service</h6>
+                    <p>By using Learnany, which utilizes YouTube API Services, you agree to be bound by the YouTube Terms of Service: <a href="https://www.youtube.com/t/terms" target="_blank">https://www.youtube.com/t/terms</a></p>
 
-    <h3>4. Use of the Service</h3>
-    <p>You agree to use the Service only for lawful purposes and in compliance with all applicable laws. You agree not to:</p>
-    <ul>
-        <li>Access or use the Service in any way that violates any applicable laws, regulations, or third-party rights.</li>
-        <li>Circumvent, disable or otherwise interfere with the Service's security-related features.</li>
-        <li>Use any automated system to extract or scrape data from Learnany or YouTube.</li>
-    </ul>
+                    <h6>2. Privacy Policy</h6>
+                    <p>Learnany respects your privacy. Our Privacy Policy details how we collect, use, and protect your information, including information accessed via YouTube API Services.</p>
 
-    <h3>5. Content and IP</h3>
-    <p>All content, trademarks, service marks, and logos used on Learnany are the intellectual property of their respective owners, including content provided by the YouTube API. You may not copy, modify, distribute, or use content in any unauthorized way.</p>
+                    <h6>3. YouTube API Disclosure</h6>
+                    <p>Our Service uses YouTube API Services. By using Learnany, you also agree to be bound by the Google Privacy Policy: <a href="https://www.google.com/policies/privacy" target="_blank">https://www.google.com/policies/privacy</a></p>
 
-    <h3>6. API Data Refresh and Deletion</h3>
-    <p>We periodically refresh YouTube API data to ensure it remains accurate. We may update or delete API data in accordance with our internal retention policy or when requested by you.</p>
+                    <h6>4. Use of the Service</h6>
+                    <p>You agree to use the Service only for lawful purposes and in compliance with all applicable laws.</p>
 
-    <h3>7. Contact Information</h3>
-    <p>If you have any questions, concerns, or data requests, please contact us at:</p>
-    <p>📧 <strong>gabbaytrading@gmail.com</strong></p>
+                    <h6>5. Content and IP</h6>
+                    <p>All content, trademarks, service marks, and logos used on Learnany are the intellectual property of their respective owners.</p>
 
-    <h3>8. Termination</h3>
-    <p>We reserve the right to suspend or terminate your access to Learnany if you violate these Terms or any applicable laws.</p>
+                    <h6>6. Contact Information</h6>
+                    <p>If you have any questions, concerns, or data requests, please contact us at: <strong>gabbaytrading@gmail.com</strong></p>
 
-    <h3>9. Changes to These Terms</h3>
-    <p>We may update these Terms from time to time. We will notify you of material changes and your continued use of the Service after such updates constitutes your agreement to the new Terms.</p>
+                    <h6>10. Governing Law</h6>
+                    <p>These Terms shall be governed by the laws of the State of Israel. Any disputes arising under these Terms shall be subject to the exclusive jurisdiction of the competent courts in Israel.</p>
+                </div>
+            </div>
 
-    <h3>10. Governing Law</h3>
-    <p>These Terms shall be governed by the laws of the State of Israel. Any disputes arising under these Terms shall be subject to the exclusive jurisdiction of the competent courts in Israel.</p>
+            <!-- Privacy Policy Section -->
+            <div class="document-section">
+                <div class="document-header">
+                    🔒 Privacy Policy
+                </div>
+                <div class="document-content">
+                    <h5>Learnany – Privacy Policy</h5>
+                    <p><strong>Effective Date:</strong> July 10, 2025</p>
 
-    <p><strong>Thank you for using Learnany!</strong></p>
+                    <p>Learnany (Project Number: 962538159292) is committed to protecting your privacy. This Privacy Policy describes how we collect, use, and protect information in compliance with applicable laws and the YouTube API Services Developer Policies.</p>
 
-    <div class="text-center mt-4">
-        <a href="{% url 'course_generator_form' %}" class="btn btn-primary">← Back to Learnany</a>
+                    <h6>Information We Collect</h6>
+                    <ul>
+                        <li><strong>Account Information:</strong> Name, email, password</li>
+                        <li><strong>YouTube API Data (with your consent):</strong> Public channel info, video metadata, and engagement data</li>
+                        <li><strong>Device Information:</strong> Browser, IP address, device type, crash logs</li>
+                        <li><strong>Usage Data:</strong> Search queries, videos viewed, pages visited on Learnany</li>
+                    </ul>
+
+                    <h6>Why We Collect Data</h6>
+                    <p>We use data to provide and maintain Learnany services, improve recommendations, secure our platform, and communicate with users.</p>
+
+                    <h6>YouTube API Integration</h6>
+                    <p>Learnany uses YouTube API Services. By using our platform, you agree to the YouTube Terms of Service. You can revoke our access at any time from your Google Account Permissions.</p>
+
+                    <h6>Your Privacy Controls</h6>
+                    <p>You can manage your personal data via Google Account Settings, My Activity, and Google Dashboard.</p>
+
+                    <h6>Keeping Your Information Secure</h6>
+                    <p>We use industry-standard encryption and security practices including HTTPS for all data transfers and access restrictions on sensitive data.</p>
+
+                    <h6>Contact Us</h6>
+                    <p>For questions or data inquiries, contact us at: <strong>support@learnany.ai</strong></p>
+                </div>
+            </div>
+
+            <!-- Checkboxes -->
+            <div class="checkbox-container">
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="accept_terms" name="accept_terms" required>
+                    <label class="form-check-label" for="accept_terms">
+                        <strong>I have read and agree to the Terms of Use</strong>
+                    </label>
+                </div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="accept_privacy" name="accept_privacy" required>
+                    <label class="form-check-label" for="accept_privacy">
+                        <strong>I have read and agree to the Privacy Policy</strong>
+                    </label>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-accept" id="acceptBtn" disabled>
+                    ✅ Accept and Continue to Learnany
+                </button>
+            </div>
+        </form>
     </div>
 </div>
+
+<script>
+    // Enable/disable accept button based on checkbox state
+    const termsCheckbox = document.getElementById('accept_terms');
+    const privacyCheckbox = document.getElementById('accept_privacy');
+    const acceptBtn = document.getElementById('acceptBtn');
+
+    function updateButtonState() {
+        acceptBtn.disabled = !(termsCheckbox.checked && privacyCheckbox.checked);
+    }
+
+    termsCheckbox.addEventListener('change', updateButtonState);
+    privacyCheckbox.addEventListener('change', updateButtonState);
+</script>
 {% endblock %}
