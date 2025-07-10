@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .document-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .document-container h1 {
+        color: #667eea;
+        margin-bottom: 1rem;
+    }
+    .document-container h3 {
+        color: #495057;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+    }
+    .document-container p {
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+    .document-container ul {
+        margin-bottom: 1rem;
+    }
+    .document-container a {
+        color: #667eea;
+        text-decoration: none;
+    }
+    .document-container a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="document-container">
+    <h1>🔒 Learnany – Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> July 10, 2025</p>
+
+    <p>Learnany (Project Number: 962538159292) is committed to protecting your privacy. This Privacy Policy describes how we collect, use, and protect information in compliance with applicable laws and the YouTube API Services Developer Policies. By using Learnany, you also agree to the Google Privacy Policy and YouTube Terms of Service.</p>
+
+    <h3>Overview</h3>
+    <p>This Privacy Policy outlines:</p>
+    <ul>
+        <li>What data we collect and why</li>
+        <li>How you can control your data</li>
+        <li>How we secure your information</li>
+        <li>When and how we share your information</li>
+        <li>How to export or delete your data</li>
+    </ul>
+
+    <h3>Information We Collect</h3>
+    <p>We may collect the following types of information:</p>
+    <ul>
+        <li><strong>Account Information:</strong> Name, email, password</li>
+        <li><strong>YouTube API Data (with your consent):</strong> Public channel info, video metadata, and engagement data</li>
+        <li><strong>Device Information:</strong> Browser, IP address, device type, crash logs</li>
+        <li><strong>Usage Data:</strong> Search queries, videos viewed, pages visited on Learnany</li>
+    </ul>
+
+    <h3>Why We Collect Data</h3>
+    <p>We use data to:</p>
+    <ul>
+        <li>Provide and maintain Learnany services</li>
+        <li>Improve recommendations and personalized features</li>
+        <li>Secure our platform and detect fraud</li>
+        <li>Communicate with users</li>
+        <li>Comply with legal requirements</li>
+    </ul>
+
+    <h3>YouTube API Integration</h3>
+    <p>Learnany uses YouTube API Services. By using our platform, you agree to the YouTube Terms of Service. You can revoke our access at any time from your Google Account Permissions.</p>
+
+    <h3>Your Privacy Controls</h3>
+    <p>You can manage and update your personal data via:</p>
+    <ul>
+        <li><strong>Google Account Settings</strong> (Google Account)</li>
+        <li><strong>My Activity</strong> (My Activity)</li>
+        <li><strong>Google Dashboard</strong> (Google Dashboard)</li>
+    </ul>
+    <p>You can also use:</p>
+    <ul>
+        <li>Privacy Checkup</li>
+        <li>My Ad Center</li>
+    </ul>
+
+    <h3>Sharing Your Information</h3>
+    <p>We do not share your personal information with third parties unless:</p>
+    <ul>
+        <li>You have given us explicit consent</li>
+        <li>It is required by law</li>
+        <li>We are working with trusted partners under strict confidentiality agreements</li>
+    </ul>
+
+    <h3>Keeping Your Information Secure</h3>
+    <p>We use industry-standard encryption and security practices including:</p>
+    <ul>
+        <li>HTTPS for all data transfers</li>
+        <li>Access restrictions on sensitive data</li>
+        <li>Regular audits and security reviews</li>
+    </ul>
+
+    <h3>Exporting & Deleting Your Information</h3>
+    <p>You may:</p>
+    <ul>
+        <li>Export your data via Google Takeout</li>
+        <li>Delete data from your Learnany or Google account</li>
+        <li>Request account deletion by contacting support@learnany.ai</li>
+    </ul>
+
+    <h3>Retaining Your Information</h3>
+    <p>We retain data only as long as necessary for:</p>
+    <ul>
+        <li>Providing the service</li>
+        <li>Compliance with legal obligations</li>
+        <li>Legitimate business purposes</li>
+    </ul>
+
+    <h3>Data Transfers</h3>
+    <p>Your data may be processed outside your country. We use adequate protections as defined in applicable data transfer frameworks.</p>
+
+    <h3>Compliance and Cooperation</h3>
+    <p>We regularly review our data practices and comply with:</p>
+    <ul>
+        <li>Local and international data protection laws</li>
+        <li>User data access and deletion requests</li>
+        <li>Transparency regulations and audits</li>
+    </ul>
+
+    <h3>Updates to This Policy</h3>
+    <p>We may update this policy. Changes will be posted here, and material updates will be communicated via email or a banner notification.</p>
+
+    <h3>Contact Us</h3>
+    <p>For questions or data inquiries, contact us at:</p>
+    <p>📧 <strong>gabbaytrading@gmail.com</strong></p>
+
+    <p><strong>By using Learnany, you agree to this Privacy Policy and the YouTube Terms of Service. Please review them regularly.</strong></p>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'course_generator_form' %}" class="btn btn-primary">← Back to Learnany</a>
+    </div>
+</div>
+{% endblock %}

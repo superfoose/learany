@@ -6,7 +6,7 @@ from django.views.decorators.csrf import csrf_exempt
 from openai import api_key
 
 from learany import settings
-from .models import Course, Chapter, Episode, Quiz, QuizQuestion, EpisodeTranscript
+from .models import Course, Chapter, Episode, Quiz, QuizQuestion, EpisodeTranscript, UserProfile
 from .services_optimized import OptimizedCourseGeneratorService as CourseGeneratorService
 from .episode_service import EpisodeContentService  # UNCOMMENTED - Now using the service
 import json
@@ -20,8 +20,12 @@ import chargebee
 # chargebee.api_key = settings.CHARGEBEE_API_KEY
 # chargebee.site = settings.CHARGEBEE_SITE
 # site = settings.CHARGEBEE_SITE
-API_KEY = "test_lGdyHSHLVDa8a2mXJdTSAG6GaLm5fw5A"  # Replace with your actual API key
-SITE = "realize-test"
+
+
+# API_KEY = "test_lGdyHSHLVDa8a2mXJdTSAG6GaLm5fw5A"  # Replace with your actual API key
+# SITE = "realize-test"
+API_KEY = "live_VJ2oIcdonruTcuLUin4qWN3Zu3cuHJ4cdDxo"
+SITE = "realize"
 
 
 
@@ -264,6 +268,96 @@ def course_generator_form(request):
     }
     return render(request, 'generator_form.html', context)
 
+
+# Add these views to your views.py file
+
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.utils import timezone
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_http_methods
+import json
+
+
+def terms_of_use(request):
+    """Display Terms of Use page"""
+    return render(request, 'terms_of_use.html')
+
+
+def privacy_policy(request):
+    """Display Privacy Policy page"""
+    return render(request, 'privacy_policy.html')
+
+
+@login_required
+def accept_terms(request):
+    """Handle terms acceptance for first-time users"""
+    # Check if user has already accepted terms
+    if hasattr(request.user, 'profile') and request.user.profile.has_accepted_terms:
+        return redirect('course_generator_form')
+
+    if request.method == 'POST':
+        # Check if both terms and privacy policy are accepted
+        terms_accepted = request.POST.get('accept_terms') == 'on'
+        privacy_accepted = request.POST.get('accept_privacy') == 'on'
+
+        if terms_accepted and privacy_accepted:
+            # Update user profile
+            profile, created = UserProfile.objects.get_or_create(user=request.user)
+            profile.has_accepted_terms = True
+            profile.terms_accepted_at = timezone.now()
+            profile.save()
+
+            messages.success(request, 'Thank you for accepting our Terms of Use and Privacy Policy!')
+            return redirect('course_generator_form')
+        else:
+            messages.error(request, 'You must accept both Terms of Use and Privacy Policy to continue.')
+
+    return render(request, 'accept_terms.html')
+
+
+def check_terms_acceptance_required(user):
+    """Check if user needs to accept terms"""
+    if not user.is_authenticated:
+        return False
+
+    if not hasattr(user, 'profile'):
+        return True
+
+    return not user.profile.has_accepted_terms
+
+
+# Middleware to check terms acceptance
+class TermsAcceptanceMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+        # Paths that don't require terms acceptance
+        self.exempt_paths = [
+            '/accounts/',
+            '/landing/',
+            '/terms-of-use/',
+            '/privacy-policy/',
+            '/accept-terms/',
+            '/admin/',
+            '/static/',
+            '/media/',
+        ]
+
+    def __call__(self, request):
+        # Check if user needs to accept terms
+        if (request.user.is_authenticated and
+                not any(request.path.startswith(path) for path in self.exempt_paths)):
+
+            if check_terms_acceptance_required(request.user):
+                return redirect('accept_terms')
+
+        response = self.get_response(request)
+        return response
+
+
+
 def landing_page(request):
     return render(request, 'landing.html')
 
@@ -314,53 +408,6 @@ def course_detail(request, course_id):
     return render(request, 'course_detail.html', context)
 
 
-# @login_required
-# def episode_detail(request, episode_id):
-#     episode = get_object_or_404(Episode, id=episode_id)
-#     # Make sure user can only see episodes from their own courses
-#     if episode.chapter.course.user != request.user:
-#         return redirect('course_generator_form')
-#
-#     chapter = episode.chapter
-#     course = chapter.course
-#
-#     # Get all episodes in the course for navigation
-#     all_episodes = []
-#     for ch in course.chapters.all():
-#         for ep in ch.episodes.all():
-#             all_episodes.append(ep)
-#
-#     current_index = all_episodes.index(episode)
-#     next_episode = all_episodes[current_index + 1] if current_index + 1 < len(all_episodes) else None
-#     prev_episode = all_episodes[current_index - 1] if current_index > 0 else None
-#
-#     # Calculate progress percentage
-#     progress_percentage = ((current_index + 1) / len(all_episodes)) * 100 if all_episodes else 0
-#
-#     # Get episode content (transcript, quiz, notes) - NOW ENABLED
-#     content_service = EpisodeContentService()
-#
-#     # Check if transcript exists
-#     has_transcript = hasattr(episode, 'transcript') and episode.transcript.summary if hasattr(episode,
-#                                                                                               'transcript') else False
-#
-#     # Check if quiz exists
-#     has_quiz = hasattr(episode, 'quiz') and episode.quiz.questions.exists() if hasattr(episode, 'quiz') else False
-#
-#     context = {
-#         'episode': episode,
-#         'chapter': chapter,
-#         'course': course,
-#         'next_episode': next_episode,
-#         'prev_episode': prev_episode,
-#         'all_episodes': all_episodes,
-#         'current_index': current_index + 1,
-#         'total_episodes': len(all_episodes),
-#         'progress_percentage': progress_percentage,
-#         'has_transcript': has_transcript,
-#         'has_quiz': has_quiz,
-#     }
-#     return render(request, 'episode_detail.html', context)
 
 @login_required
 def episode_detail(request, episode_id):
@@ -587,6 +634,12 @@ def get_episode_quiz(request, episode_id):
             'success': False,
             'error': 'No quiz available'
         })
+
+
+
+
+
+
 
 
 

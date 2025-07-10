@@ -224,6 +224,48 @@ CSRF_TRUSTED_ORIGINS = ['https://learany.onrender.com',
                         ]
 
 # Application definition
+# INSTALLED_APPS = [
+#     'django.contrib.admin',
+#     'django.contrib.auth',
+#     'django.contrib.contenttypes',
+#     'django.contrib.sessions',
+#     'django.contrib.messages',
+#     'django.contrib.staticfiles',
+#     'courses.apps.CoursesConfig',
+#     'allauth',
+#     'allauth.account',
+#     'allauth.socialaccount',
+#     'allauth.socialaccount.providers.google'
+# ]
+#
+# MIDDLEWARE = [
+#     'django.middleware.security.SecurityMiddleware',
+#     'django.contrib.sessions.middleware.SessionMiddleware',
+#     'django.middleware.common.CommonMiddleware',
+#     'django.middleware.csrf.CsrfViewMiddleware',
+#     'django.contrib.auth.middleware.AuthenticationMiddleware',
+#     'django.contrib.messages.middleware.MessageMiddleware',
+#     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+#     # Removed duplicate middleware entries
+#     'allauth.account.middleware.AccountMiddleware'
+#     'courses.middleware.TermsAcceptanceMiddleware',  # This line must be present
+#
+# ]
+# Replace your MIDDLEWARE section in settings.py with this:
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',  # This was missing!
+    'courses.middleware.TermsAcceptanceMiddleware',  # Comment this out temporarily until we get it working
+]
+
+# Also make sure you have this in your INSTALLED_APPS:
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -237,19 +279,6 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google'
 ]
-
-MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    # Removed duplicate middleware entries
-    'allauth.account.middleware.AccountMiddleware'
-]
-
 ROOT_URLCONF = 'learany.urls'
 
 TEMPLATES = [
@@ -325,10 +354,13 @@ ACCOUNT_EMAIL_VERIFICATION = "none"  # Change as needed
 
 STRIPE_TEST_PUBLIC_KEY = 'sk_test_51QlsUR09VmIrPj9WmVmf9EE5l7FpSjbQSiVicrgPjl7Nx296ld6smwnTNm02zz5bt43qqpUw9TpacSmpMAIEtS4200yI9p2iw7'
 
-CHARGEBEE_SITE = "realize-test"  # Replace with your actual site name (e.g., "mycompany")
-CHARGEBEE_API_KEY = "test_lGdyHSHLVDa8a2mXJdTSAG6GaLm5fw5A"
-CHARGEBEE_PLAN_ID = 'premium'
-CHARGEBEE_ENVIRONMENT = 'sandbox'  # Add this line
+# CHARGEBEE_SITE = "realize-test"  # Replace with your actual site name (e.g., "mycompany")
+# CHARGEBEE_API_KEY = "test_lGdyHSHLVDa8a2mXJdTSAG6GaLm5fw5A"
+API_KEY = "live_VJ2oIcdonruTcuLUin4qWN3Zu3cuHJ4cdDxo"
+SITE = "learnany"
+CHARGEBEE_PLAN_ID = 'premium-USD-Monthly'
+
+CHARGEBEE_ENVIRONMENT = 'live'  # Add this line
 
 SOCIALACCOUNT_PROVIDERS = {
     'google': {

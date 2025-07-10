@@ -4,11 +4,7 @@ from googleapiclient.discovery import build
 from django.conf import settings
 from .models import Course, Chapter, Episode
 import re
-import asyncio
-from youtubesearchpython import VideosSearch
-from tenacity import retry, wait_random, stop_after_attempt
-import random
-import time
+
 
 class OptimizedCourseGeneratorService:
     def __init__(self):
@@ -90,23 +86,7 @@ class OptimizedCourseGeneratorService:
             print(f"YouTube search error: {e}")
             return None
 
-    @retry(wait=wait_random(min=1, max=2), stop=stop_after_attempt(5))
-    def search_single_query(query, max_results=1):
-        print(f"Searching: {query}")
-        videos_search = VideosSearch(query, limit=max_results)
-        results = videos_search.result()['result']
-        filtered = [
-            {
-                "name": vid["title"],
-                "video_id": vid["id"],
-                "link": vid["link"],
-                "views": vid.get("viewCount", {}).get("text", "N/A"),
-                "published": vid.get("publishedTime", "N/A")
-            }
-            for vid in results
-            if vid.get("viewCount", {}).get("text", "N/A") != "N/A"
-        ]
-        return filtered
+
 
     def generate_course_structure(self, course, subject, length, level):
         """Generate complete course structure with minimal YouTube API calls"""
@@ -175,7 +155,6 @@ class OptimizedCourseGeneratorService:
                 video_data = self.youtube_search_single(search_query)
             except Exception as e:
                 print("Youtube search error:", e)
-                video_data = self.search_single_query(search_query)
 
             if video_data:
                 episode.youtube_video_id = video_data['video_id']

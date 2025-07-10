@@ -44,3 +44,48 @@
 #             'fields': ('view_count', 'like_count')
 #         }),
 #     )
+
+
+# Add this to your courses/admin.py file
+
+from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.models import User
+from .models import UserProfile, Course, Chapter, Episode, EpisodeTranscript, Quiz, QuizQuestion
+
+
+# UserProfile admin
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ('user', 'has_accepted_terms', 'terms_accepted_at', 'created_at')
+    list_filter = ('has_accepted_terms', 'created_at', 'terms_accepted_at')
+    search_fields = ('user__username', 'user__email', 'user__first_name', 'user__last_name')
+    readonly_fields = ('created_at', 'updated_at')
+
+    fieldsets = (
+        (None, {
+            'fields': ('user', 'has_accepted_terms', 'terms_accepted_at')
+        }),
+        ('Timestamps', {
+            'fields': ('created_at', 'updated_at'),
+            'classes': ('collapse',)
+        }),
+    )
+
+
+# Optional: Inline UserProfile in User admin
+class UserProfileInline(admin.StackedInline):
+    model = UserProfile
+    can_delete = False
+    verbose_name_plural = 'Profile'
+    readonly_fields = ('created_at', 'updated_at')
+
+
+# Extend User admin to include UserProfile
+class UserAdmin(BaseUserAdmin):
+    inlines = (UserProfileInline,)
+
+
+# Re-register UserAdmin
+admin.site.unregister(User)
+admin.site.register(User, UserAdmin)
