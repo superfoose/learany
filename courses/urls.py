@@ -63,7 +63,12 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.course_generator_form, name='course_generator_form'),
+    # path('', views.course_generator_form, name='course_generator_form'),
+    path('', views.home, name='home'),
+
+    path('app/', views.course_generator_form, name='course_generator_form'),
+
+
     path('landing/', views.landing_page, name='landing_page'),
 
     # Terms and Privacy routes

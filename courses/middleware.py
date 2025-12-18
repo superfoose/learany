@@ -8,7 +8,19 @@ class TermsAcceptanceMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
         # Paths that don't require terms acceptance
+        # self.exempt_paths = [
+        #     '/accounts/',
+        #     '/landing/',
+        #     '/terms-of-use/',
+        #     '/privacy-policy/',
+        #     '/accept-terms/',
+        #     '/admin/',
+        #     '/static/',
+        #     '/media/',
+        #     '/favicon.ico',
+        # ]
         self.exempt_paths = [
+            '/',
             '/accounts/',
             '/landing/',
             '/terms-of-use/',
@@ -17,7 +29,6 @@ class TermsAcceptanceMiddleware:
             '/admin/',
             '/static/',
             '/media/',
-            '/favicon.ico',
         ]
 
     def __call__(self, request):

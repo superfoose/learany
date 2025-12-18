@@ -16,6 +16,10 @@ from chargebee import Chargebee
 
 stripe.api_key = settings.STRIPE_TEST_PUBLIC_KEY
 
+def home(request):
+    if request.user.is_authenticated:
+        return redirect('course_generator_form')
+    return render(request, 'landing.html')
 
 
 # def get_or_create_stripe_customer(email):
@@ -25,6 +29,8 @@ stripe.api_key = settings.STRIPE_TEST_PUBLIC_KEY
 #     if customers.data:
 #         # If a customer is found, return the first match (you can assume it's the one you want)
 #         return customers.data[0]
+
+
 
 
 def get_or_create_stripe_customer(email):
