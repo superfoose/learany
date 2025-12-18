@@ -14,18 +14,7 @@ import stripe
 from django.contrib.auth.decorators import login_required
 from chargebee import Chargebee
 
-# stripe.api_key = settings.STRIPE_TEST_PUBLIC_KEY
-import chargebee
-
-# chargebee.api_key = settings.CHARGEBEE_API_KEY
-# chargebee.site = settings.CHARGEBEE_SITE
-# site = settings.CHARGEBEE_SITE
-
-
-# API_KEY = "test_lGdyHSHLVDa8a2mXJdTSAG6GaLm5fw5A"  # Replace with your actual API key
-# SITE = "realize-test"
-API_KEY = "live_VJ2oIcdonruTcuLUin4qWN3Zu3cuHJ4cdDxo"
-SITE = "realize"
+stripe.api_key = settings.STRIPE_TEST_PUBLIC_KEY
 
 
 
@@ -38,61 +27,30 @@ SITE = "realize"
 #         return customers.data[0]
 
 
-def get_customer_id_by_email(api_key, site, email):
-    """Get customer ID by email address"""
+def get_or_create_stripe_customer(email):
+    # First, try to find an existing customer by email
+    customers = stripe.Customer.list(email=email)
 
-    # Initialize Chargebee client
-    cb_client = Chargebee(api_key=api_key, site=site)
+    if customers.data:
+        # If a customer is found, return the first match (you can assume it's the one you want)
+        return customers.data[0]
 
-    try:
-        # Search for customer by email
-        customers_response = cb_client.Customer.list(
-            cb_client.Customer.ListParams(
-                email={"is": email}
-            )
-        )
+def has_active_subscription(email):
+    # Get Stripe customer (assuming you store or can retrieve it by email)
+    customers = stripe.Customer.list(email=email).data
+    if not customers:
+        return False  # No Stripe customer found
 
-        # Check if customer found
-        if customers_response.list:
-            customer = customers_response.list[0].customer
-            print(f"Customer found: {customer.id}")
-            return customer.id
-        else:
-            print("No customer found with that email.")
-            return None
+    customer_id = customers[0].id
 
-    except Exception as e:
-        print(f"Error searching for customer: {e}")
-        return None
+    # Get all subscriptions for that customer
+    subscriptions = stripe.Subscription.list(customer=customer_id, status='all', expand=['data.default_payment_method'])
 
-
-def has_active_subscription(api_key, site, email):
-    """Get customer ID by email address"""
-
-    # Initialize Chargebee client
-    cb_client = Chargebee(api_key=api_key, site=site)
-
-    try:
-        # Search for customer by email
-        customers_response = cb_client.Customer.list(
-            cb_client.Customer.ListParams(
-                email={"is": email}
-            )
-        )
-
-        # Check if customer found
-        print(customers_response.list)
-        if customers_response.list:
-            customer = customers_response.list[0].customer
-            print(f"Customer found: {customer.id}")
+    for sub in subscriptions.auto_paging_iter():
+        if sub.status in ['active', 'trialing']:
             return True
-        else:
-            print("No customer found with that email.")
-            return False
 
-    except Exception as e:
-        print(f"Error searching for customer: {e}")
-        return False
+    return False  # No active or trialing subscription found
 
 
 # def has_active_subscription(email):
@@ -144,49 +102,37 @@ def has_active_subscription(api_key, site, email):
 #         return redirect(session.url)
 #     else:
 #         return JsonResponse({'error': 'User not authenticated'}, status=403)
-
-
-def create_hosted_page_checkout(api_key, site):
-    """Create a hosted page checkout and return the response"""
-
-    # Initialize Chargebee client
-    cb_client = Chargebee(api_key=api_key, site=site)
-
-    # Create checkout for new subscription with items
-    # Replace these item_price_ids with actual ones from your Chargebee catalog
-    response = cb_client.HostedPage.checkout_new_for_items(
-        cb_client.HostedPage.CheckoutNewForItemsParams(
-            subscription_items=[
-                cb_client.HostedPage.CheckoutNewForItemsSubscriptionItemParams(
-                    item_price_id="premium-USD-Monthly",  # Replace with real item price ID
-                    quantity=1
-                )
-                # Add more items as needed
-            ]
-        )
-    )
-
-    return response
-
-
-def get_hosted_page_url(api_key, site):
-    """Get the hosted page URL from the response"""
-    response = create_hosted_page_checkout(api_key, site)
-    hosted_page = response.hosted_page
-    return hosted_page.url
-
-
 def create_checkout_session(request):
     if request.user.is_authenticated:
+        user = request.user
 
+        # Optional: get or create Stripe customer
+        customers = stripe.Customer.list(email=user.email).data
+        if customers:
+            customer = customers[0]
+        else:
+            customer = stripe.Customer.create(email=user.email)
 
-        url = get_hosted_page_url(API_KEY, SITE)
+        # 🔥 This price ID must be a recurring monthly price from Stripe
+        MONTHLY_PRICE_ID = "price_1Qn0NU09VmIrPj9WCtzncpfC"  # <-- Replace this with your actual price ID
 
-
-
-        return redirect(url)
+        session = stripe.checkout.Session.create(
+            customer=customer.id,
+            payment_method_types=['card'],
+            line_items=[
+                {
+                    'price': MONTHLY_PRICE_ID,
+                    'quantity': 1,
+                },
+            ],
+            mode='subscription',  # <-- THIS is what makes it monthly!
+            success_url=request.build_absolute_uri('/success/'),
+            cancel_url=request.build_absolute_uri('/cancel/'),
+        )
+        return redirect(session.url)
     else:
         return JsonResponse({'error': 'User not authenticated'}, status=403)
+
 
 def success(request):
     return render(request, 'success.html')  # Show confirmation of success
@@ -195,36 +141,34 @@ def success(request):
 def cancel(request):
     return render(request, 'cancel.html')  # Show cancellation message
 
-def create_portal_session(api_key, site, customer_id):
-    """Create a customer portal session and return the response"""
 
-    # Initialize Chargebee client
-    cb_client = Chargebee(api_key=api_key, site=site)
+from django.shortcuts import redirect
 
-    # Create portal session for existing customer - use dictionary instead of Params object
-    response = cb_client.PortalSession.create({
-        'customer': {
-            'id': customer_id
-        }
-    })
-
-    return response
-
-
-def get_portal_session_url(api_key, site, customer_id):
-    """Get the portal session URL from the response"""
-    response = create_portal_session(api_key, site, customer_id)
-    portal_session = response.portal_session
-    return portal_session.access_url
+def post_login_redirect(request):
+    if request.user.is_authenticated:
+        return redirect('create_checkout_session')  # Redirect to the checkout session creation
+    return redirect('login')  # Redirect to login if user is not authenticated
 
 
 @login_required
 def create_customer_portal_session(request):
     user = request.user
 
-    url = get_portal_session_url(API_KEY, SITE, get_customer_id_by_email(API_KEY, SITE, user.email))
+    # Find the user's Stripe customer
+    customers = stripe.Customer.list(email=user.email).data
+    if not customers:
+        return JsonResponse({'error': 'Customer not found'}, status=404)
 
-    return redirect(url)
+    customer_id = customers[0].id
+
+    # Create the Stripe portal session
+    session = stripe.billing_portal.Session.create(
+        customer=customer_id,
+        return_url=request.build_absolute_uri('/'),  # redirect after managing subscription
+    )
+
+    return redirect(session.url)
+
 
 
 # @login_required
@@ -257,7 +201,7 @@ def course_generator_form(request):
     user_courses = Course.objects.filter(user=user).order_by('-created_at')
 
     # Check subscription status using your existing function
-    user_has_subscription = has_active_subscription(API_KEY, SITE, user.email)
+    user_has_subscription = has_active_subscription(user.email)
 
     context = {
         "name": user.get_full_name() or user.first_name,
@@ -420,7 +364,7 @@ def episode_detail(request, episode_id):
     course = chapter.course
 
     # Check subscription status - ADD THIS LINE
-    user_has_subscription = has_active_subscription(API_KEY, SITE, request.user.email)
+    user_has_subscription = has_active_subscription(request.user.email)
 
     # Get all episodes in the course for navigation
     all_episodes = []
