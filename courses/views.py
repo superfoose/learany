@@ -15,6 +15,17 @@ from django.contrib.auth.decorators import login_required
 from chargebee import Chargebee
 
 stripe.api_key = settings.STRIPE_TEST_PUBLIC_KEY
+from django.http import HttpResponse
+
+from django.http import HttpResponse
+
+def robots_txt(request):
+    lines = [
+        "User-agent: *",
+        "Disallow:",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain")
+
 
 def home(request):
     if request.user.is_authenticated:
