@@ -352,7 +352,8 @@ LOGIN_URL = '/accounts/google/login/'
 ACCOUNT_LOGOUT_REDIRECT_URL = '/landing'
 ACCOUNT_EMAIL_VERIFICATION = "none"  # Change as needed
 
-STRIPE_TEST_PUBLIC_KEY = 'sk_test_51QlsUR09VmIrPj9WmVmf9EE5l7FpSjbQSiVicrgPjl7Nx296ld6smwnTNm02zz5bt43qqpUw9TpacSmpMAIEtS4200yI9p2iw7'
+# STRIPE_TEST_PUBLIC_KEY = 'sk_test_51QlsUR09VmIrPj9WmVmf9EE5l7FpSjbQSiVicrgPjl7Nx296ld6smwnTNm02zz5bt43qqpUw9TpacSmpMAIEtS4200yI9p2iw7'
+STRIPE_TEST_PUBLIC_KEY = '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'
 
 # CHARGEBEE_SITE = "realize-test"  # Replace with your actual site name (e.g., "mycompany")
 # CHARGEBEE_API_KEY = "test_lGdyHSHLVDa8a2mXJdTSAG6GaLm5fw5A"

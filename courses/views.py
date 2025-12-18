@@ -114,7 +114,8 @@ def create_checkout_session(request):
             customer = stripe.Customer.create(email=user.email)
 
         # 🔥 This price ID must be a recurring monthly price from Stripe
-        MONTHLY_PRICE_ID = "price_1Qn0NU09VmIrPj9WCtzncpfC"  # <-- Replace this with your actual price ID
+        # MONTHLY_PRICE_ID = "price_1Qn0NU09VmIrPj9WCtzncpfC"  # <-- Replace this with your actual price ID
+        MONTHLY_PRICE_ID = "price_1SfhOhPNb6wrfZNP1zbCe2Py"  # <-- Replace this with your actual price ID
 
         session = stripe.checkout.Session.create(
             customer=customer.id,
