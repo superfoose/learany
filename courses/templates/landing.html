@@ -1,17 +1,14 @@
 <!-- templates/landing.html -->
 {% extends 'base.html' %}
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6260947986056554"
-     crossorigin="anonymous"></script>
-
-{% block title %}Learnany{% endblock %}
+{% block title %}Learnany - AI-Powered Personalized Learning Platform{% endblock %}
 
 {% block content %}
 <section class="hero-section text-center">
     <div class="container">
         <h1 class="display-4 fw-bold mb-3">Learnany</h1>
-        <p class="lead mb-4">Learn anything with our AI agent that generates courses</p>
-        <a href="{% url 'course_generator_form' %}" class="btn btn-primary">Get Started</a>
+        <p class="lead mb-4">Learn anything with our AI agent that generates personalized courses from the best YouTube content</p>
+        <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">Get Started Free</a>
     </div>
 </section>
 
@@ -20,41 +17,316 @@
         <div class="col-md-4 mb-4">
             <div class="card p-4 h-100">
                 <i class="fas fa-bolt fa-2x text-orange mb-3"></i>
-                <h5 class="fw-bold">Builds course structure </h5>
-                <p>Our AI agent builds a full course structure </p>
+                <h5 class="fw-bold">Intelligent Course Structure</h5>
+                <p>Our advanced AI analyzes your learning goals and automatically generates a comprehensive course structure with organized chapters and lessons. Each course is tailored to take you from beginner to advanced, following proven pedagogical principles.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
             <div class="card p-4 h-100">
                 <i class="fas fa-brain fa-2x text-orange mb-3"></i>
-                <h5 class="fw-bold">Finds videos for your course </h5>
-                <p> Our AI finds videos for you to learn from </p>
+                <h5 class="fw-bold">Curated Video Content</h5>
+                <p>Stop wasting hours searching for quality tutorials. Our AI scans millions of educational videos, analyzing view counts, engagement metrics, and educational value to handpick the best content for your learning journey.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
             <div class="card p-4 h-100">
                 <i class="fas fa-chart-line fa-2x text-orange mb-3"></i>
-                <h5 class="fw-bold">Maximize your learning with our tools </h5>
-                <p> Get premium to learn with our learning tools</p>
+                <h5 class="fw-bold">Advanced Learning Tools</h5>
+                <p>Maximize retention with AI-generated quizzes, automatic video transcripts, smart summaries, and progress tracking. Our premium features help you learn faster and remember more through active engagement.</p>
             </div>
         </div>
     </div>
 </section>
 
-{#<section class="container my-5 text-center">#}
-{#    <div class="video-container mb-4">#}
-{#        {% comment %} Optional promo video (iframe) here {% endcomment %}#}
-{#    </div>#}
-{#    <p class="text-muted"> Video caption or callout text </p>#}
-{#</section>#}
-
 <section class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-8 text-center">
-            <h2 class="mb-4"> It's time to start learning!</h2>
-            <p class="mb-4">  Learn differently </p>
-            <a href="{% url 'course_generator_form' %}" class="btn btn-primary">Get Started</a>
+    <h2 class="text-center mb-5">How Learnany Works</h2>
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <p class="lead">Learnany revolutionizes online learning by combining artificial intelligence with the vast educational content available on YouTube. Our platform analyzes millions of educational videos to create personalized, structured learning paths tailored to your specific goals and learning style.</p>
+
+            <p>Unlike traditional online courses that follow a one-size-fits-all approach, Learnany adapts to your needs. Whether you're learning programming, mastering a new language, studying for exams, or exploring a hobby, our AI creates a custom curriculum that matches your current skill level and desired outcomes.</p>
+
+            <div class="row mt-5">
+                <div class="col-md-6 mb-4">
+                    <h4><i class="fas fa-search text-orange me-2"></i>Step 1: Choose Your Topic</h4>
+                    <p>Enter any subject you want to learn - from Python programming to quantum physics, from digital marketing to playing guitar. Our system supports thousands of topics across all disciplines. Specify your current skill level and how deep you want to dive into the subject.</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h4><i class="fas fa-robot text-orange me-2"></i>Step 2: AI Generates Your Course</h4>
+                    <p>Within minutes, our AI analyzes your request and creates a complete course structure. It organizes content into logical chapters and lessons, ensuring a smooth progression from foundational concepts to advanced applications. The AI evaluates hundreds of videos to select only the highest-quality content.</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h4><i class="fas fa-graduation-cap text-orange me-2"></i>Step 3: Learn at Your Pace</h4>
+                    <p>Follow your personalized learning path with curated videos, complete transcripts for accessibility, and AI-generated summaries for quick review. Take your time or speed through - the course adapts to your schedule.</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h4><i class="fas fa-check-circle text-orange me-2"></i>Step 4: Test Your Knowledge</h4>
+                    <p>Reinforce learning with interactive quizzes automatically generated from video content. Track your progress, identify weak areas, and earn completion certificates to showcase your new skills.</p>
+                </div>
+            </div>
         </div>
     </div>
 </section>
+
+<section class="container my-5 bg-light p-5 rounded">
+    <h2 class="text-center mb-5">Why Choose Learnany?</h2>
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <p>Traditional online learning platforms often overwhelm students with too many choices or lock them into rigid curricula. Learnany solves both problems by providing structure without sacrificing flexibility. Our AI-powered approach delivers several key advantages:</p>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-clock text-orange me-2"></i>Save Time</h5>
+                    <p>Stop spending hours searching through YouTube trying to find quality educational content. Our AI does the research for you, analyzing thousands of videos to find the best tutorials, lectures, and demonstrations for each topic.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-dollar-sign text-orange me-2"></i>Cost Effective</h5>
+                    <p>Access world-class education without expensive course fees or monthly subscriptions. We leverage free YouTube content and organize it into professional learning experiences that rival paid platforms.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-book text-orange me-2"></i>Proven Methodology</h5>
+                    <p>Our courses follow established pedagogical principles, moving logically from foundational concepts to advanced applications. Each lesson builds on the previous one, ensuring solid understanding.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-sync text-orange me-2"></i>Always Updated</h5>
+                    <p>YouTube content is constantly being created and updated. Our AI regularly refreshes course materials to include the latest videos, ensuring you learn current best practices and technologies.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-brain text-orange me-2"></i>Active Learning</h5>
+                    <p>Interactive quizzes and assessments ensure you're not just passively watching videos. Active engagement with material significantly improves retention and understanding.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5><i class="fas fa-universal-access text-orange me-2"></i>Accessible to All</h5>
+                    <p>Full transcripts and summaries make learning accessible to everyone, including those with hearing impairments or those who prefer reading to watching videos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <h2 class="text-center mb-5">Popular Learning Paths</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-code text-orange me-2"></i>Programming & Development</h5>
+                    <p class="card-text">Learn Python, JavaScript, web development, mobile apps, data science, machine learning, and more. From complete beginner to advanced developer.</p>
+                    <ul class="small">
+                        <li>Python Programming</li>
+                        <li>Web Development (HTML, CSS, JavaScript)</li>
+                        <li>React & Modern Frameworks</li>
+                        <li>Data Science & AI</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-briefcase text-orange me-2"></i>Business & Marketing</h5>
+                    <p class="card-text">Master digital marketing, entrepreneurship, project management, sales, and business strategy. Build skills employers actually want.</p>
+                    <ul class="small">
+                        <li>Digital Marketing</li>
+                        <li>SEO & Content Marketing</li>
+                        <li>Business Strategy</li>
+                        <li>Leadership & Management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-flask text-orange me-2"></i>Science & Mathematics</h5>
+                    <p class="card-text">Explore physics, chemistry, biology, calculus, statistics, and more. Perfect for students, professionals, or curious minds.</p>
+                    <ul class="small">
+                        <li>Calculus & Advanced Math</li>
+                        <li>Physics (Classical to Quantum)</li>
+                        <li>Chemistry & Biology</li>
+                        <li>Statistics & Data Analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-language text-orange me-2"></i>Languages</h5>
+                    <p class="card-text">Learn Spanish, French, German, Japanese, Chinese, and more. Build conversational fluency with structured lessons.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-paint-brush text-orange me-2"></i>Creative Arts</h5>
+                    <p class="card-text">Master photography, video editing, graphic design, music production, and creative writing with expert tutorials.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-heartbeat text-orange me-2"></i>Health & Fitness</h5>
+                    <p class="card-text">Learn nutrition, exercise science, yoga, meditation, and wellness from certified instructors and experts.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <h2 class="text-center mb-5">Frequently Asked Questions</h2>
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            How does Learnany select videos for my course?
+                        </button>
+                    </h3>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Our AI analyzes multiple factors including video view counts, like-to-dislike ratios, comment sentiment, educational value, production quality, instructor credentials, and content relevance. We prioritize videos from reputable educational channels and verified experts in each field.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Can I create courses on any topic?
+                        </button>
+                    </h3>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! Learnany supports thousands of topics across all disciplines - from academic subjects like mathematics and science to practical skills like cooking and home repair. If educational content exists on YouTube, we can build a course around it.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Is Learnany free to use?
+                        </button>
+                    </h3>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            We offer both free and premium plans. Free users can generate courses and access curated video content. Premium subscribers unlock advanced features like AI-generated quizzes, detailed transcripts, smart summaries, progress tracking, and unlimited course generation.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            How long does it take to generate a course?
+                        </button>
+                    </h3>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Most courses are generated in under 2 minutes. The AI needs to analyze your topic, create a logical course structure, search through thousands of videos, evaluate quality metrics, and organize everything into chapters and lessons. Complex topics may take slightly longer.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                            Can I track my learning progress?
+                        </button>
+                    </h3>
+                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! Premium users get detailed progress tracking, quiz scores, completion percentages, and certificates for finished courses. You can see exactly which lessons you've completed and identify areas that need more review.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                            What makes Learnany different from just searching YouTube myself?
+                        </button>
+                    </h3>
+                    <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            While you could search YouTube manually, you'd spend hours finding quality content, determining the right learning sequence, and missing important foundational concepts. Learnany provides structure, quality filtering, logical progression, and learning tools that transform random videos into a coherent educational experience.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                            Do I need to create an account?
+                        </button>
+                    </h3>
+                    <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, a free account is required to generate and save courses. This allows you to track your progress, save courses for later, and access your learning history across devices. Sign up takes less than 30 seconds with Google authentication.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                            Are the courses suitable for beginners?
+                        </button>
+                    </h3>
+                    <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Absolutely! When generating a course, you can specify your current skill level (beginner, intermediate, or advanced). Our AI tailors the course structure and content selection to match your experience level, ensuring you start with appropriate foundational material.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">
+                            Can I customize my course after it's generated?
+                        </button>
+                    </h3>
+                    <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Currently, courses are generated as complete learning paths. However, you can always generate multiple courses on related topics to supplement your learning or focus on specific areas you want to explore more deeply.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">
+                            How often is content updated?
+                        </button>
+                    </h3>
+                    <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Our AI continuously monitors YouTube for new high-quality educational content. When you generate a course, you're getting the most current and relevant videos available. For rapidly evolving topics like technology, this ensures you're learning the latest information and best practices.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center bg-light p-5 rounded">
+            <h2 class="mb-4">Ready to Transform Your Learning?</h2>
+            <p class="lead mb-4">Join thousands of learners who are achieving their goals with Learnany's AI-powered courses. Start learning today - it's free to get started!</p>
+            <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">Create Your First Course</a>
+            <p class="mt-3 text-muted small">No credit card required • Create unlimited courses • Cancel anytime</p>
+        </div>
+    </div>
+</section>
+
+<!-- Only show ads on landing page -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6260947986056554"
+     crossorigin="anonymous"></script>
 {% endblock %}

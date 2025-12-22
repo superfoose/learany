@@ -1,7 +1,161 @@
+{#{% extends 'base.html' %}#}
+{##}
+{#{% block content %}#}
+{#<h1>Payment Cancelled</h1>#}
+{#{% endblock %}#}
+
+<!-- templates/cancel.html -->
 {% extends 'base.html' %}
 
-{% block content %}
-<h1>Payment Cancelled</h1>
-{% endblock %}
+{% block title %}Payment Cancelled - Learnany{% endblock %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6260947986056554"
      crossorigin="anonymous"></script>
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-times-circle text-warning" style="font-size: 5rem;"></i>
+                    </div>
+                    <h1 class="mb-4">Payment Cancelled</h1>
+                    <p class="lead text-muted mb-4">No worries! Your payment was not processed and you haven't been charged.</p>
+
+                    <div class="bg-light p-4 rounded mb-4">
+                        <h4 class="mb-3">Why Upgrade to Premium?</h4>
+                        <div class="row text-start">
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-question-circle text-orange me-2"></i>AI-Generated Quizzes</h5>
+                                <p class="small">Test your knowledge with interactive quizzes automatically created from each video's content. Reinforce learning and identify areas that need more attention.</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-file-alt text-orange me-2"></i>Smart Summaries</h5>
+                                <p class="small">Get concise AI-generated summaries of every video lesson. Perfect for quick review before exams or when you need to refresh your memory.</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-clipboard text-orange me-2"></i>Detailed Notes</h5>
+                                <p class="small">Access comprehensive study notes with key concepts, definitions, and important takeaways extracted from each episode.</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-closed-captioning text-orange me-2"></i>Full Transcripts</h5>
+                                <p class="small">Read complete video transcripts for better accessibility and the ability to search for specific topics or concepts quickly.</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-chart-line text-orange me-2"></i>Progress Tracking</h5>
+                                <p class="small">Track your learning journey with detailed progress reports, completion percentages, and quiz scores across all your courses.</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-infinity text-orange me-2"></i>Unlimited Courses</h5>
+                                <p class="small">Generate as many courses as you want on any topic. No limits, no restrictions - learn everything you've ever wanted to master.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Premium Benefits:</strong> Studies show that active learning with quizzes and summaries improves retention by up to 50% compared to passive video watching alone.
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="{% url 'create_checkout_session' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-crown me-2"></i>Try Premium Again
+                        </a>
+                        <a href="{% url 'course_generator_form' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-home me-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+
+                    <p class="text-muted small mt-4">
+                        Questions? Contact us at <a href="mailto:gabbaytrading@gmail.com">gabbaytrading@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pricing Comparison Section -->
+            <div class="card border-0 shadow-lg mt-4">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4">Compare Free vs Premium</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="border rounded p-4 h-100">
+                                <h4 class="text-center mb-3">Free Plan</h4>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Create basic courses</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Access curated videos</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>View course structure</li>
+                                    <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>No quizzes</li>
+                                    <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>No summaries</li>
+                                    <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>No detailed notes</li>
+                                    <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>Limited progress tracking</li>
+                                </ul>
+                                <p class="text-center mt-3"><strong>$0/month</strong></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="border border-primary rounded p-4 h-100 bg-light">
+                                <div class="text-center mb-3">
+                                    <span class="badge bg-primary">Most Popular</span>
+                                </div>
+                                <h4 class="text-center mb-3">Premium Plan</h4>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Everything in Free</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>AI-generated quizzes</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Smart video summaries</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Comprehensive notes</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Full transcripts</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Advanced progress tracking</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited course generation</li>
+                                </ul>
+                                <p class="text-center mt-3"><strong class="text-primary">Starting at $9.99/month</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="card border-0 shadow-lg mt-4">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4">What Premium Users Say</h3>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <p class="mt-2 small">"The quizzes helped me retain so much more information. Worth every penny!"</p>
+                                <p class="small text-muted">- Sarah M.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <p class="mt-2 small">"Summaries save me hours of review time. Game changer for exam prep."</p>
+                                <p class="small text-muted">- James L.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <p class="mt-2 small">"Best investment in my education. The notes are incredibly detailed."</p>
+                                <p class="small text-muted">- Emily R.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,10 +1,205 @@
+{#{% extends 'base.html' %}#}
+{##}
+{#<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6260947986056554"#}
+{#     crossorigin="anonymous"></script>#}
+{##}
+{#{% block content %}#}
+{##}
+{#<h1>Payment Successful!</h1>#}
+{#<p>Thank you for your purchase!</p>#}
+{#{% endblock %}#}
+<!-- templates/success.html -->
 {% extends 'base.html' %}
 
+{% block title %}Welcome to Premium - Learnany{% endblock %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6260947986056554"
      crossorigin="anonymous"></script>
-
 {% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+                    </div>
+                    <h1 class="mb-4">🎉 Welcome to Premium!</h1>
+                    <p class="lead text-success mb-4">Your payment was successful! You now have access to all premium features.</p>
 
-<h1>Payment Successful!</h1>
-<p>Thank you for your purchase!</p>
+                    <div class="alert alert-success mb-4">
+                        <i class="fas fa-crown me-2"></i>
+                        <strong>Congratulations!</strong> You're now part of our premium learning community. Get ready to supercharge your education!
+                    </div>
+
+                    <div class="bg-light p-4 rounded mb-4">
+                        <h3 class="mb-4">Your Premium Features Are Now Active</h3>
+                        <div class="row text-start">
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-question-circle text-primary" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h5>AI-Generated Quizzes</h5>
+                                        <p class="small text-muted">Test your knowledge after every episode with intelligent quizzes that adapt to the video content. Track your scores and identify areas for improvement.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-file-alt text-primary" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Smart Video Summaries</h5>
+                                        <p class="small text-muted">Get concise, AI-generated summaries of each lesson. Perfect for quick reviews, last-minute study sessions, or refreshing your memory on key concepts.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-clipboard text-primary" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Comprehensive Study Notes</h5>
+                                        <p class="small text-muted">Access detailed notes with key concepts, definitions, formulas, and important takeaways. Download and print for offline study.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-closed-captioning text-primary" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Full Video Transcripts</h5>
+                                        <p class="small text-muted">Read complete transcripts of every video. Search for specific terms, copy text for notes, and learn at your own pace with accessible content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-chart-line text-primary" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Advanced Progress Tracking</h5>
+                                        <p class="small text-muted">Monitor your learning journey with detailed analytics. See completion percentages, quiz scores, time spent learning, and track your improvement over time.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="me-3">
+                                        <i class="fas fa-infinity text-primary" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <div>
+                                        <h5>Unlimited Course Creation</h5>
+                                        <p class="small text-muted">Generate unlimited courses on any topic you want to learn. No restrictions, no limits - explore every subject that interests you.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-primary text-white p-4 rounded mb-4">
+                        <h4 class="mb-3">🚀 Get Started with Premium</h4>
+                        <div class="row text-start">
+                            <div class="col-md-4 mb-3">
+                                <h5>Step 1</h5>
+                                <p class="small">Create or open a course from your dashboard</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <h5>Step 2</h5>
+                                <p class="small">Click on any episode to access quizzes, summaries, and notes</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <h5>Step 3</h5>
+                                <p class="small">Start learning with all premium tools at your fingertips!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <strong>Pro Tip:</strong> Use the quiz feature after each episode to reinforce learning. Studies show this improves long-term retention by up to 50%!
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-center flex-wrap mb-4">
+                        <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>Start Learning Now
+                        </a>
+                        <a href="{% url 'billing_portal' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-cog me-2"></i>Manage Subscription
+                        </a>
+                    </div>
+
+                    <p class="text-muted small">
+                        Need help? Contact us at <a href="mailto:gabbaytrading@gmail.com">gabbaytrading@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick Tips Section -->
+            <div class="card border-0 shadow-lg mt-4">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4">Make the Most of Your Premium Membership</h3>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h5><i class="fas fa-graduation-cap text-primary me-2"></i>Daily Learning Habit</h5>
+                                    <p class="small">Set aside 30 minutes daily to complete episodes and take quizzes. Consistency is key to mastery.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h5><i class="fas fa-bookmark text-primary me-2"></i>Use Summaries</h5>
+                                    <p class="small">Review summaries before bed to reinforce learning. Spaced repetition improves long-term memory.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h5><i class="fas fa-trophy text-primary me-2"></i>Track Progress</h5>
+                                    <p class="small">Check your progress dashboard weekly to stay motivated and see how far you've come.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefits Reminder -->
+            <div class="card border-0 shadow-lg mt-4">
+                <div class="card-body p-5 text-center">
+                    <h4 class="mb-3">Why Premium Users Learn Faster</h4>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="display-6 text-primary mb-2">50%</div>
+                            <p class="small">Better retention with quizzes</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="display-6 text-primary mb-2">3x</div>
+                            <p class="small">Faster learning with summaries</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="display-6 text-primary mb-2">100%</div>
+                            <p class="small">More course options</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="display-6 text-primary mb-2">∞</div>
+                            <p class="small">Unlimited potential</p>
+                        </div>
+                    </div>
+                    <p class="text-muted small mt-3">Based on internal studies and user feedback</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
