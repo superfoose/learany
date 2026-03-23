@@ -8,7 +8,13 @@
     <div class="container">
         <h1 class="display-4 fw-bold mb-3">Learnany</h1>
         <p class="lead mb-4">Learn anything with our AI agent that generates personalized courses from the best YouTube content</p>
-        <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">Get Started Free</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">Go to My Courses</a>
+        {% else %}
+            <a href="/accounts/google/login/?process=login&next=/app/" class="btn btn-primary btn-lg">
+                <i class="fab fa-google me-2"></i>Get Started Free with Google
+            </a>
+        {% endif %}
     </div>
 </section>
 
@@ -320,7 +326,13 @@
         <div class="col-lg-8 text-center bg-light p-5 rounded">
             <h2 class="mb-4">Ready to Transform Your Learning?</h2>
             <p class="lead mb-4">Join thousands of learners who are achieving their goals with Learnany's AI-powered courses. Start learning today - it's free to get started!</p>
-            <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">Create Your First Course</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">Create Your First Course</a>
+            {% else %}
+                <a href="/accounts/google/login/?process=login&next=/app/" class="btn btn-primary btn-lg">
+                    <i class="fab fa-google me-2"></i>Sign in with Google to Start
+                </a>
+            {% endif %}
             <p class="mt-3 text-muted small">No credit card required • Create unlimited courses • Cancel anytime</p>
         </div>
     </div>
