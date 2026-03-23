@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}About Learnany - AI-Powered Learning Platform{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="Learn about Learnany, the AI-powered platform that creates personalized courses from YouTube's best educational content.">
+<meta property="og:title" content="About Learnany">
+<meta property="og:description" content="AI-powered personalized learning from YouTube's best educational content.">
+<meta property="og:type" content="website">
+{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">About Learnany</h1>
+        <p class="lead mb-0">Transforming how people learn by combining AI with the world's largest video library</p>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="mb-4">Our Mission</h2>
+            <p class="lead">We believe that high-quality education should be accessible to everyone, everywhere. Learnany was built to solve a fundamental problem: YouTube has millions of incredible educational videos, but finding the right ones and organizing them into a coherent learning path is overwhelming.</p>
+
+            <p>Every day, thousands of educators, professors, and industry experts upload valuable content to YouTube. The challenge isn't the availability of knowledge — it's the curation. A student searching "learn Python" gets over 10 million results. Which videos are accurate? Which order should they be watched in? How do you know if you're actually learning?</p>
+
+            <p>Learnany answers these questions with artificial intelligence. Our platform analyzes educational content across YouTube, evaluates quality signals like engagement, accuracy, and teaching effectiveness, then assembles personalized courses that follow proven pedagogical principles.</p>
+
+            <h2 class="mt-5 mb-4">How Our AI Works</h2>
+            <p>Our course generation engine uses a multi-step process to create high-quality learning experiences:</p>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-brain text-orange me-2"></i>Content Analysis</h5>
+                <p class="mb-0">The AI analyzes your chosen topic and breaks it down into logical learning modules. It considers prerequisite knowledge, concept dependencies, and optimal learning progression to create a structured curriculum — similar to how a university professor would design a course syllabus.</p>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-search text-orange me-2"></i>Video Discovery & Ranking</h5>
+                <p class="mb-0">For each module, our system searches YouTube's vast library and evaluates videos based on multiple quality signals: view count, engagement rate, channel authority, content relevance, production quality, and educational value. Only the top-ranked videos make it into your course.</p>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-layer-group text-orange me-2"></i>Curriculum Assembly</h5>
+                <p class="mb-0">The selected videos are organized into chapters and episodes that build upon each other logically. The AI ensures smooth transitions between topics and fills knowledge gaps, creating a complete learning journey from fundamentals to advanced concepts.</p>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-tasks text-orange me-2"></i>Learning Enhancement</h5>
+                <p class="mb-0">Premium features like AI-generated summaries, interactive quizzes, and study notes are created from video transcripts. These tools reinforce learning through active recall and spaced repetition — techniques proven by cognitive science to maximize retention.</p>
+            </div>
+
+            <h2 class="mt-5 mb-4">The Science Behind Effective Learning</h2>
+            <p>Learnany's approach is grounded in established learning science research:</p>
+
+            <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                    <h5><i class="fas fa-chart-line text-orange me-2"></i>Structured Progression</h5>
+                    <p>Research shows that learners retain information better when content follows a logical sequence. Our AI organizes material from simple to complex, ensuring each lesson builds on previous knowledge — a principle known as scaffolding in educational psychology.</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5><i class="fas fa-redo text-orange me-2"></i>Active Recall</h5>
+                    <p>Studies consistently demonstrate that testing yourself on material is one of the most effective learning strategies. Our quiz feature leverages this by generating questions directly from lesson content, strengthening memory pathways through retrieval practice.</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5><i class="fas fa-video text-orange me-2"></i>Multimedia Learning</h5>
+                    <p>According to Mayer's Cognitive Theory of Multimedia Learning, people learn better from words and pictures together than from words alone. Video-based learning combined with text summaries and notes provides multiple encoding channels for deeper understanding.</p>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <h5><i class="fas fa-user-clock text-orange me-2"></i>Self-Paced Learning</h5>
+                    <p>Research on mastery learning shows that students achieve better outcomes when they can control the pace. Learnany lets you pause, rewind, and revisit any lesson, ensuring you fully understand each concept before moving forward.</p>
+                </div>
+            </div>
+
+            <h2 class="mt-5 mb-4">Who Uses Learnany</h2>
+            <p>Our platform serves a diverse community of learners:</p>
+            <ul class="list-unstyled">
+                <li class="mb-3"><i class="fas fa-user-graduate text-orange me-2"></i><strong>Students</strong> — supplement classroom learning with curated video courses on any academic subject</li>
+                <li class="mb-3"><i class="fas fa-briefcase text-orange me-2"></i><strong>Professionals</strong> — upskill in new technologies, business strategies, and industry practices</li>
+                <li class="mb-3"><i class="fas fa-exchange-alt text-orange me-2"></i><strong>Career Changers</strong> — build structured learning paths for entering new fields like programming, design, or data science</li>
+                <li class="mb-3"><i class="fas fa-lightbulb text-orange me-2"></i><strong>Curious Minds</strong> — explore new hobbies and interests with organized, quality-assured content</li>
+                <li class="mb-3"><i class="fas fa-chalkboard-teacher text-orange me-2"></i><strong>Educators</strong> — discover and organize the best video resources for their students</li>
+            </ul>
+
+            <h2 class="mt-5 mb-4">Our Commitment to Quality</h2>
+            <p>We take content quality seriously. Every course generated by Learnany undergoes automated quality checks to ensure:</p>
+            <ul>
+                <li>Videos are from reputable educational channels with verified expertise</li>
+                <li>Content is current, accurate, and relevant to the stated topic</li>
+                <li>The learning progression is logical and comprehensive</li>
+                <li>Videos meet minimum production quality standards for clear audio and visuals</li>
+                <li>Course length and depth match the user's specified requirements</li>
+            </ul>
+
+            <div class="bg-light p-5 rounded mt-5 text-center">
+                <h3 class="mb-3">Ready to Start Learning?</h3>
+                <p class="lead mb-4">Join our community of learners and create your first personalized course today.</p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">Create a Course</a>
+                {% else %}
+                    <a href="/accounts/google/login/?process=login&next=/app/" class="btn btn-primary btn-lg">
+                        <i class="fab fa-google me-2"></i>Get Started Free
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Learning Guides & Tips - Learnany Blog{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="Expert guides on effective learning strategies, study techniques, and tips to get the most out of online education.">
+<meta property="og:title" content="Learnany Blog - Learning Guides & Tips">
+<meta property="og:description" content="Expert guides on effective learning strategies and online education tips.">
+<meta property="og:type" content="website">
+{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Learning Guides & Tips</h1>
+        <p class="lead mb-0">Evidence-based strategies to learn faster and retain more</p>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Learning Science</span>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='how-to-learn-anything-faster' %}" class="text-decoration-none text-dark">How to Learn Anything Faster: 7 Science-Backed Techniques</a></h4>
+                            <p class="card-text">Discover proven methods from cognitive science that can dramatically improve how quickly you acquire new skills and knowledge. From spaced repetition to interleaving, these techniques are used by top performers worldwide.</p>
+                            <a href="{% url 'blog_article' slug='how-to-learn-anything-faster' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">Online Learning</span>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='maximize-youtube-learning' %}" class="text-decoration-none text-dark">How to Maximize Learning from YouTube Videos</a></h4>
+                            <p class="card-text">YouTube is the world's largest free education platform, but most people use it passively. Learn how to transform video watching into active learning with note-taking strategies, comprehension checks, and structured review.</p>
+                            <a href="{% url 'blog_article' slug='maximize-youtube-learning' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <span class="badge bg-warning text-dark mb-2">Career Growth</span>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='self-taught-developer-guide' %}" class="text-decoration-none text-dark">The Complete Guide to Becoming a Self-Taught Developer in 2025</a></h4>
+                            <p class="card-text">A comprehensive roadmap for learning programming without a computer science degree. Covers which languages to start with, how to build a portfolio, and strategies for landing your first developer role.</p>
+                            <a href="{% url 'blog_article' slug='self-taught-developer-guide' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <span class="badge bg-info text-dark mb-2">Productivity</span>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='building-consistent-study-habit' %}" class="text-decoration-none text-dark">Building a Consistent Study Habit: A Practical Framework</a></h4>
+                            <p class="card-text">Most learning fails not because of bad content, but because of inconsistency. This guide presents a practical framework for building and maintaining a daily study habit, based on behavioral psychology research.</p>
+                            <a href="{% url 'blog_article' slug='building-consistent-study-habit' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <span class="badge bg-danger mb-2">Study Skills</span>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='active-recall-and-spaced-repetition' %}" class="text-decoration-none text-dark">Active Recall and Spaced Repetition: The Two Most Powerful Study Methods</a></h4>
+                            <p class="card-text">These two techniques alone can transform your learning effectiveness. Understand the science behind why they work and learn practical ways to implement them in your daily study routine.</p>
+                            <a href="{% url 'blog_article' slug='active-recall-and-spaced-repetition' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2">AI & Education</span>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='ai-transforming-education' %}" class="text-decoration-none text-dark">How AI is Transforming Online Education</a></h4>
+                            <p class="card-text">Artificial intelligence is reshaping how we learn online. From personalized learning paths to automated assessments, explore how AI technologies are making education more effective, accessible, and affordable.</p>
+                            <a href="{% url 'blog_article' slug='ai-transforming-education' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

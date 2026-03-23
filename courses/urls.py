@@ -70,6 +70,11 @@ urlpatterns = [
 
 
     path('landing/', views.landing_page, name='landing_page'),
+    path('about/', views.about_page, name='about_page'),
+    path('contact/', views.contact_page, name='contact_page'),
+    path('blog/', views.blog_index, name='blog_index'),
+    path('blog/<slug:slug>/', views.blog_article, name='blog_article'),
+    path('sitemap.xml', views.sitemap_xml, name='sitemap'),
 
     # Terms and Privacy routes
     path('terms-of-use/', views.terms_of_use, name='terms_of_use'),

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ article.title }} - Learnany Blog{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="{{ article.meta_description }}">
+<meta property="og:title" content="{{ article.title }}">
+<meta property="og:description" content="{{ article.meta_description }}">
+<meta property="og:type" content="article">
+{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-3" style="--bs-breadcrumb-divider-color: rgba(255,255,255,0.5);">
+                <li class="breadcrumb-item"><a href="{% url 'blog_index' %}" class="text-white-50">Blog</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">{{ article.title }}</li>
+            </ol>
+        </nav>
+        <h1 class="display-5 fw-bold mb-3">{{ article.title }}</h1>
+        <p class="lead mb-0">{{ article.subtitle }}</p>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            {{ article.content|safe }}
+
+            <div class="bg-light p-5 rounded mt-5 text-center">
+                <h3 class="mb-3">Put These Ideas Into Practice</h3>
+                <p class="lead mb-4">Create a personalized course on any topic and start learning with AI-powered tools.</p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'course_generator_form' %}" class="btn btn-primary btn-lg">Create a Course</a>
+                {% else %}
+                    <a href="/accounts/google/login/?process=login&next=/app/" class="btn btn-primary btn-lg">
+                        <i class="fab fa-google me-2"></i>Get Started Free
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="mt-4">
+                <a href="{% url 'blog_index' %}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Back to All Guides</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
