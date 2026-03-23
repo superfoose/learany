@@ -194,7 +194,7 @@
             <span class="stats-badge"><i class="fas fa-list me-1"></i>{{ chapters.count }} Chapters</span>
             <span class="stats-badge"><i class="fas fa-play me-1"></i>{{ total_episodes }} Episodes</span>
         </div>
-        {% if chapters %}
+        {% if chapters and chapters.0.episodes.first %}
             <a href="{% url 'episode_detail' chapters.0.episodes.first.id %}" class="btn btn-primary btn-lg mt-2">
                 <i class="fas fa-play me-2"></i>Start Learning
             </a>

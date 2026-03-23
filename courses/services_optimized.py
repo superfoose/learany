@@ -163,15 +163,23 @@ class OptimizedCourseGeneratorService:
     def _get_transcript(self, video_id):
         """Fetch YouTube transcript for a video"""
         try:
-            transcript_list = self.youtube_transcript_api.get_transcript(video_id)
+            transcript_list = self.youtube_transcript_api.fetch(video_id)
             full_text = ""
             for snippet in transcript_list:
-                full_text += snippet['text'] + " "
+                full_text += snippet.text + " "
             # Limit to first 1500 chars to save tokens
             return full_text.strip()[:1500]
-        except Exception as e:
-            print(f"Transcript unavailable for {video_id}: {e}")
-            return None
+        except Exception:
+            # Fallback to older API style
+            try:
+                transcript_list = self.youtube_transcript_api.get_transcript(video_id)
+                full_text = ""
+                for snippet in transcript_list:
+                    full_text += snippet['text'] + " "
+                return full_text.strip()[:1500]
+            except Exception as e:
+                print(f"Transcript unavailable for {video_id}: {e}")
+                return None
 
     def _check_video_relevance(self, transcript_text, episode_title, course_subject):
         """Use GPT-4o-mini to check if transcript content matches the episode topic"""
@@ -315,48 +323,60 @@ class OptimizedCourseGeneratorService:
                 episode.delete()
 
         # Third pass: Verify video relevance using transcripts
-        print("Verifying video relevance using transcripts...")
-        remaining_episodes = Episode.objects.filter(
-            chapter__course=course,
-            youtube_video_id__isnull=False
-        ).exclude(youtube_video_id='')
+        try:
+            print("Verifying video relevance using transcripts...")
+            remaining_episodes = list(Episode.objects.filter(
+                chapter__course=course,
+                youtube_video_id__isnull=False
+            ).exclude(youtube_video_id=''))
 
-        episode_transcripts = {}  # Store transcripts for reuse in dedup pass
+            episode_transcripts = {}  # Store transcripts for reuse in dedup pass
 
-        for episode in remaining_episodes:
-            transcript = self._get_transcript(episode.youtube_video_id)
-            if not transcript:
-                print(f"No transcript for: {episode.title} — keeping")
-                continue
+            for episode in remaining_episodes:
+                try:
+                    transcript = self._get_transcript(episode.youtube_video_id)
+                    if not transcript:
+                        print(f"No transcript for: {episode.title} — keeping")
+                        continue
 
-            episode_transcripts[episode.id] = (episode, transcript)
+                    episode_transcripts[episode.id] = (episode, transcript)
 
-            is_relevant = self._check_video_relevance(transcript, episode.title, subject)
-            if not is_relevant:
-                print(f"Off-topic video removed: {episode.title}")
-                episode.delete()
-                del episode_transcripts[episode.id]
+                    is_relevant = self._check_video_relevance(transcript, episode.title, subject)
+                    if not is_relevant:
+                        print(f"Off-topic video removed: {episode.title}")
+                        episode.delete()
+                        if episode.id in episode_transcripts:
+                            del episode_transcripts[episode.id]
+                except Exception as e:
+                    print(f"Error checking episode {episode.title}: {e}")
+                    continue
+        except Exception as e:
+            print(f"Transcript verification pass failed: {e}")
+            episode_transcripts = {}
 
         # Fourth pass: Find and remove duplicate/overlapping content
-        print("Checking for overlapping content between episodes...")
-        episode_summaries = [
-            (ep_id, ep.title, transcript)
-            for ep_id, (ep, transcript) in episode_transcripts.items()
-        ]
+        try:
+            print("Checking for overlapping content between episodes...")
+            episode_summaries = [
+                (ep_id, ep.title, transcript)
+                for ep_id, (ep, transcript) in episode_transcripts.items()
+            ]
 
-        if len(episode_summaries) >= 2:
-            ids_to_remove = self._find_duplicate_episodes(episode_summaries)
-            if ids_to_remove:
-                for ep_id in ids_to_remove:
-                    try:
-                        ep = Episode.objects.get(id=ep_id, chapter__course=course)
-                        print(f"Duplicate content removed: {ep.title}")
-                        ep.delete()
-                    except Episode.DoesNotExist:
-                        pass
-                print(f"Removed {len(ids_to_remove)} duplicate episodes")
-            else:
-                print("No duplicate content found")
+            if len(episode_summaries) >= 2:
+                ids_to_remove = self._find_duplicate_episodes(episode_summaries)
+                if ids_to_remove:
+                    for ep_id in ids_to_remove:
+                        try:
+                            ep = Episode.objects.get(id=ep_id, chapter__course=course)
+                            print(f"Duplicate content removed: {ep.title}")
+                            ep.delete()
+                        except Episode.DoesNotExist:
+                            pass
+                    print(f"Removed {len(ids_to_remove)} duplicate episodes")
+                else:
+                    print("No duplicate content found")
+        except Exception as e:
+            print(f"Duplicate check pass failed: {e}")
 
         # Cleanup: Remove chapters with no episodes left
         self._cleanup_empty_chapters(course)

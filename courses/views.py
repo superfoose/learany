@@ -353,6 +353,8 @@ def generate_course(request):
             return redirect('course_detail', course_id=course.id)
 
         except Exception as e:
+            import traceback
+            traceback.print_exc()
             messages.error(request, f'Error generating course: {str(e)}')
             return redirect('course_generator_form')
 
