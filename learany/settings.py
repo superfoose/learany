@@ -187,7 +187,9 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
+import dj_database_url
 
 OPENAI_API_KEY = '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'
 YOUTUBE_API_KEY = 'AIzaSyBwzN2c2msuiBACuRgASJNhNPhLM_0EecA'
@@ -210,7 +212,8 @@ ALLOWED_HOSTS = [
     'learany.onrender.com',
     'learany.azurewebsites.net',
     'learnany-eqemfxgmb5c6d6dm.israelcentral-01.azurewebsites.net',
-    'localhost',  # Remove the :8000 port
+    'learany-production.up.railway.app',
+    'localhost',
     '127.0.0.1'
 ]
 
@@ -220,7 +223,8 @@ ALLOWED_HOSTS = [
 # Add CSRF trusted origins - THIS FIXES THE ERROR
 CSRF_TRUSTED_ORIGINS = ['https://learany.onrender.com',
                         'https://learany.azurewebsites.net',
-                        'https://learnany-eqemfxgmb5c6d6dm.israelcentral-01.azurewebsites.net'
+                        'https://learnany-eqemfxgmb5c6d6dm.israelcentral-01.azurewebsites.net',
+                        'https://learany-production.up.railway.app'
                         ]
 
 # Application definition
@@ -300,11 +304,12 @@ WSGI_APPLICATION = 'learany.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
+# Use PostgreSQL via DATABASE_URL on Render, fall back to SQLite locally
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
 }
 
 # Password validation
