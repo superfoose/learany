@@ -345,7 +345,7 @@ AUTHENTICATION_BACKENDS = [
 ]
 
 # LOGIN_REDIRECT_URL = '/gtest'
-LOGIN_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = '/app/'
 LOGOUT_REDIRECT_URL = '/landing'
 LOGIN_URL = '/accounts/google/login/'
 
@@ -375,6 +375,7 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 SOCIALACCOUNT_LOGIN_ON_GET = True
+ACCOUNT_LOGOUT_ON_GET = True
 
 # Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
 # More GitHub Actions for Azure: https://github.com/Azure/actions
