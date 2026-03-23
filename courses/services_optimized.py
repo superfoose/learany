@@ -347,9 +347,15 @@ class OptimizedCourseGeneratorService:
                         episode.delete()
                         if episode.id in episode_transcripts:
                             del episode_transcripts[episode.id]
+                except (SystemExit, KeyboardInterrupt):
+                    print("Worker timeout during transcript check — skipping remaining checks")
+                    break
                 except Exception as e:
                     print(f"Error checking episode {episode.title}: {e}")
                     continue
+        except (SystemExit, KeyboardInterrupt):
+            print("Worker timeout during transcript verification — skipping")
+            episode_transcripts = {}
         except Exception as e:
             print(f"Transcript verification pass failed: {e}")
             episode_transcripts = {}
@@ -375,6 +381,8 @@ class OptimizedCourseGeneratorService:
                     print(f"Removed {len(ids_to_remove)} duplicate episodes")
                 else:
                     print("No duplicate content found")
+        except (SystemExit, KeyboardInterrupt):
+            print("Worker timeout during duplicate check — skipping")
         except Exception as e:
             print(f"Duplicate check pass failed: {e}")
 

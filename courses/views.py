@@ -352,6 +352,14 @@ def generate_course(request):
             messages.success(request, 'Course generated successfully!')
             return redirect('course_detail', course_id=course.id)
 
+        except (SystemExit, KeyboardInterrupt):
+            # Gunicorn worker timeout — course may be partially created
+            # Redirect to course detail if we have a course with content
+            if course and course.chapters.exists():
+                messages.warning(request, 'Course generation was interrupted but partial content is available.')
+                return redirect('course_detail', course_id=course.id)
+            messages.error(request, 'Course generation timed out. Please try again.')
+            return redirect('course_generator_form')
         except Exception as e:
             import traceback
             traceback.print_exc()
