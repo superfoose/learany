@@ -16,7 +16,18 @@
             <span class="stats-badge"><i class="fas fa-list me-1"></i>{{ chapters.count }} Chapters</span>
             <span class="stats-badge"><i class="fas fa-play me-1"></i>{{ total_episodes }} Episodes</span>
         </div>
-        {% if chapters and chapters.0.episodes.first %}
+        {% if continue_episode %}
+            <!-- Progress bar -->
+            <div class="mx-auto mt-4" style="max-width: 400px;">
+                <div class="progress mb-2" style="height: 8px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                    <div class="progress-bar" style="width: {{ progress_percentage|floatformat:0 }}%; border-radius: 10px;"></div>
+                </div>
+                <small style="color: rgba(255,255,255,0.8);">{{ progress_percentage|floatformat:0 }}% Complete</small>
+            </div>
+            <a href="{% url 'episode_detail' continue_episode.id %}" class="btn btn-primary btn-lg mt-3">
+                <i class="fas fa-play me-2"></i>Continue Learning
+            </a>
+        {% elif chapters and chapters.0.episodes.first %}
             <a href="{% url 'episode_detail' chapters.0.episodes.first.id %}" class="btn btn-primary btn-lg mt-2">
                 <i class="fas fa-play me-2"></i>Start Learning
             </a>
@@ -41,9 +52,9 @@
 
             <div class="card-body p-0" style="background: #fff;">
                 {% for episode in chapter.episodes.all %}
-                    <div class="d-flex align-items-center justify-content-between p-3 {% if not forloop.last %}border-bottom{% endif %}" style="border-left: 3px solid var(--primary-orange); transition: all 0.2s ease;">
+                    <div class="d-flex align-items-center justify-content-between p-3 {% if not forloop.last %}border-bottom{% endif %}{% if continue_episode and episode.id == continue_episode.id %} bg-light{% endif %}" style="border-left: 3px solid {% if continue_episode and episode.id == continue_episode.id %}var(--primary-blue){% else %}var(--primary-orange){% endif %}; transition: all 0.2s ease;">
                         <div class="d-flex align-items-center flex-grow-1 me-3">
-                            <div class="me-3" style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <div class="me-3" style="width: 32px; height: 32px; background: linear-gradient(135deg, {% if continue_episode and episode.id == continue_episode.id %}var(--primary-blue), var(--secondary-blue){% else %}var(--primary-orange), var(--secondary-orange){% endif %}); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                 <i class="fas fa-play text-white" style="font-size: 0.7rem; margin-left: 2px;"></i>
                             </div>
                             <div>

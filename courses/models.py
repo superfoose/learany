@@ -112,10 +112,19 @@ class QuizQuestion(models.Model):
 
 
 
-#First time user:
-# Add this to your models.py file
+class CourseProgress(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='course_progress')
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='progress')
+    last_episode = models.ForeignKey(Episode, on_delete=models.SET_NULL, null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
-# ADD THIS TO THE END OF YOUR EXISTING models.py file:
+    class Meta:
+        unique_together = ('user', 'course')
+        ordering = ['-updated_at']
+
+    def __str__(self):
+        return f"{self.user.username} - {self.course.title} - {self.last_episode}"
+
 
 from django.db.models.signals import post_save
 from django.dispatch import receiver
