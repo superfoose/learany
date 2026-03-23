@@ -4,12 +4,14 @@ from googleapiclient.discovery import build
 from django.conf import settings
 from .models import Course, Chapter, Episode
 import re
+import isodate
 
 
 class OptimizedCourseGeneratorService:
     def __init__(self):
         self.openai_client = OpenAI(api_key=settings.OPENAI_API_KEY)
         self.youtube = build('youtube', 'v3', developerKey=settings.YOUTUBE_API_KEY)
+        self.used_video_ids = set()  # Track used videos to prevent duplicates
 
     def ask_chatgpt(self, question):
         """Generate course structure using ChatGPT"""
@@ -26,62 +28,130 @@ class OptimizedCourseGeneratorService:
         except Exception as e:
             raise Exception(f"ChatGPT API Error: {e}")
 
-    def youtube_search_batch(self, queries):
-        """Search multiple YouTube queries in batches to optimize API usage"""
-        results = {}
+    def _get_video_details(self, video_ids):
+        """Get video statistics and duration in a single API call"""
+        if not video_ids:
+            return {}
+        try:
+            request = self.youtube.videos().list(
+                id=','.join(video_ids),
+                part='statistics,contentDetails'
+            )
+            response = request.execute()
 
-        # Process queries in smaller batches
-        for query in queries:
-            try:
-                # Single search per episode - 1 API call
-                request = self.youtube.search().list(
-                    q=query,
-                    part='snippet',
-                    type='video',
-                    maxResults=1,  # Only get the best result
-                    order='relevance'
-                )
-                response = request.execute()
+            details = {}
+            for item in response.get('items', []):
+                vid = item['id']
+                stats = item.get('statistics', {})
+                duration_str = item.get('contentDetails', {}).get('duration', 'PT0S')
+                try:
+                    duration_seconds = int(isodate.parse_duration(duration_str).total_seconds())
+                except Exception:
+                    duration_seconds = 0
 
-                if response['items']:
-                    item = response['items'][0]
-                    results[query] = {
-                        'video_id': item['id']['videoId'],
-                        'title': item['snippet']['title'],
-                        'url': f'https://www.youtube.com/watch?v={item["id"]["videoId"]}',
-                        'view_count': None,  # Skip stats to save API calls
-                        'like_count': None
-                    }
-                else:
-                    results[query] = None
-            except Exception as e:
-                print(f"YouTube search error for '{query}': {e}")
-                results[query] = None
+                view_count = int(stats.get('viewCount', 0))
+                like_count = int(stats.get('likeCount', 0))
 
-        return results
+                details[vid] = {
+                    'duration_seconds': duration_seconds,
+                    'view_count': view_count,
+                    'like_count': like_count,
+                }
+            return details
+        except Exception as e:
+            print(f"YouTube video details error: {e}")
+            return {}
+
+    def _score_video(self, details):
+        """Score a video based on views and likes"""
+        views = details.get('view_count', 0)
+        likes = details.get('like_count', 0)
+        # Weighted score: views matter, but likes indicate quality
+        return views + (likes * 10)
 
     def youtube_search_single(self, query):
-        """Search YouTube for a single query - 1 API call"""
+        """Search YouTube and return the best quality video (not a short, not a duplicate)"""
         try:
+            # Get 5 candidates to have options for filtering
             request = self.youtube.search().list(
                 q=query,
                 part='snippet',
                 type='video',
-                maxResults=1,
+                maxResults=5,
                 order='relevance'
             )
             response = request.execute()
 
-            if response['items']:
-                item = response['items'][0]
-                return {
-                    'video_id': item['id']['videoId'],
+            items = response.get('items', [])
+            if not items:
+                return None
+
+            # Get video IDs for detail lookup
+            video_ids = [item['id']['videoId'] for item in items]
+
+            # Fetch duration, views, likes in one API call
+            details = self._get_video_details(video_ids)
+
+            # Filter and score candidates
+            candidates = []
+            for item in items:
+                vid = item['id']['videoId']
+
+                # Skip duplicates already used in this course
+                if vid in self.used_video_ids:
+                    continue
+
+                video_details = details.get(vid)
+                if not video_details:
+                    continue
+
+                # Skip shorts and very short videos (under 2 minutes)
+                if video_details['duration_seconds'] < 120:
+                    continue
+
+                # Skip very long videos (over 2 hours)
+                if video_details['duration_seconds'] > 7200:
+                    continue
+
+                score = self._score_video(video_details)
+                candidates.append({
+                    'video_id': vid,
                     'title': item['snippet']['title'],
-                    'url': f'https://www.youtube.com/watch?v={item["id"]["videoId"]}',
-                    'view_count': None,  # Skip to save API quota
-                    'like_count': None
-                }
-            return None
+                    'url': f'https://www.youtube.com/watch?v={vid}',
+                    'view_count': video_details['view_count'],
+                    'like_count': video_details['like_count'],
+                    'score': score,
+                })
+
+            if not candidates:
+                # Fallback: if all filtered out, take the first non-duplicate longer than 60s
+                for item in items:
+                    vid = item['id']['videoId']
+                    if vid in self.used_video_ids:
+                        continue
+                    video_details = details.get(vid, {})
+                    if video_details.get('duration_seconds', 0) >= 60:
+                        self.used_video_ids.add(vid)
+                        return {
+                            'video_id': vid,
+                            'title': item['snippet']['title'],
+                            'url': f'https://www.youtube.com/watch?v={vid}',
+                            'view_count': video_details.get('view_count'),
+                            'like_count': video_details.get('like_count'),
+                        }
+                return None
+
+            # Pick the highest-scored candidate
+            best = max(candidates, key=lambda c: c['score'])
+            self.used_video_ids.add(best['video_id'])
+            return {
+                'video_id': best['video_id'],
+                'title': best['title'],
+                'url': best['url'],
+                'view_count': best['view_count'],
+                'like_count': best['like_count'],
+            }
+
         except Exception as e:
             print(f"YouTube search error: {e}")
             return None
