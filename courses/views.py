@@ -6,7 +6,7 @@ from django.views.decorators.csrf import csrf_exempt
 from openai import api_key
 
 from learany import settings
-from .models import Course, Chapter, Episode, Quiz, QuizQuestion, EpisodeTranscript, UserProfile
+from .models import Course, Chapter, Episode, Quiz, QuizQuestion, EpisodeTranscript, UserProfile, CourseProgress
 from .services_optimized import OptimizedCourseGeneratorService as CourseGeneratorService
 from .episode_service import EpisodeContentService  # UNCOMMENTED - Now using the service
 import json
@@ -376,10 +376,30 @@ def course_detail(request, course_id):
     chapters = course.chapters.all()
     total_episodes = sum(chapter.episodes.count() for chapter in chapters)
 
+    # Get saved progress
+    progress = CourseProgress.objects.filter(user=request.user, course=course).first()
+    continue_episode = progress.last_episode if progress else None
+
+    # Calculate progress percentage
+    if continue_episode and total_episodes > 0:
+        all_episodes = []
+        for ch in chapters:
+            for ep in ch.episodes.all():
+                all_episodes.append(ep)
+        try:
+            idx = all_episodes.index(continue_episode)
+            progress_percentage = ((idx + 1) / len(all_episodes)) * 100
+        except ValueError:
+            progress_percentage = 0
+    else:
+        progress_percentage = 0
+
     context = {
         'course': course,
         'chapters': chapters,
         'total_episodes': total_episodes,
+        'continue_episode': continue_episode,
+        'progress_percentage': progress_percentage,
     }
     return render(request, 'course_detail.html', context)
 
@@ -395,7 +415,14 @@ def episode_detail(request, episode_id):
     chapter = episode.chapter
     course = chapter.course
 
-    # Check subscription status - ADD THIS LINE
+    # Save progress
+    CourseProgress.objects.update_or_create(
+        user=request.user,
+        course=course,
+        defaults={'last_episode': episode}
+    )
+
+    # Check subscription status
     user_has_subscription = has_active_subscription(request.user.email)
 
     # Get all episodes in the course for navigation
