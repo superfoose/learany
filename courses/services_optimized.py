@@ -190,6 +190,42 @@ class OptimizedCourseGeneratorService:
             print(f"Relevance check error: {e}")
             return True  # If check fails, keep the episode
 
+    def _find_duplicate_episodes(self, episode_summaries):
+        """Use GPT-4o-mini to find episodes covering the same subject. Returns list of episode IDs to remove."""
+        if len(episode_summaries) < 2:
+            return []
+
+        # Build a list of episodes with their transcript summaries
+        episode_list = ""
+        for ep_id, title, transcript_snippet in episode_summaries:
+            episode_list += f"ID:{ep_id} | Title: {title} | Content: {transcript_snippet[:300]}\n"
+
+        try:
+            response = self.openai_client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[
+                    {"role": "system", "content": "You find duplicate/overlapping content in a course. When two episodes cover the same subject, return the ID of the one to REMOVE (keep the first one, remove the later duplicate). Reply ONLY with a comma-separated list of IDs to remove, or NONE if no duplicates."},
+                    {"role": "user", "content": f"Find episodes that cover the same subject. Return IDs to remove (keep the earlier one):\n\n{episode_list}\n\nAnswer with comma-separated IDs to remove, or NONE."}
+                ],
+                max_tokens=100
+            )
+            answer = response.choices[0].message.content.strip()
+            if answer.upper() == 'NONE':
+                return []
+
+            # Parse comma-separated IDs
+            ids_to_remove = []
+            for part in answer.split(','):
+                part = part.strip()
+                # Extract numeric ID
+                nums = re.findall(r'\d+', part)
+                if nums:
+                    ids_to_remove.append(int(nums[0]))
+            return ids_to_remove
+        except Exception as e:
+            print(f"Duplicate check error: {e}")
+            return []
+
     def _cleanup_empty_chapters(self, course):
         """Delete chapters that have no episodes left after filtering"""
         for chapter in course.chapters.all():
@@ -285,17 +321,42 @@ class OptimizedCourseGeneratorService:
             youtube_video_id__isnull=False
         ).exclude(youtube_video_id='')
 
+        episode_transcripts = {}  # Store transcripts for reuse in dedup pass
+
         for episode in remaining_episodes:
             transcript = self._get_transcript(episode.youtube_video_id)
             if not transcript:
-                # No transcript available — keep the episode (can't verify)
                 print(f"No transcript for: {episode.title} — keeping")
                 continue
+
+            episode_transcripts[episode.id] = (episode, transcript)
 
             is_relevant = self._check_video_relevance(transcript, episode.title, subject)
             if not is_relevant:
                 print(f"Off-topic video removed: {episode.title}")
                 episode.delete()
+                del episode_transcripts[episode.id]
+
+        # Fourth pass: Find and remove duplicate/overlapping content
+        print("Checking for overlapping content between episodes...")
+        episode_summaries = [
+            (ep_id, ep.title, transcript)
+            for ep_id, (ep, transcript) in episode_transcripts.items()
+        ]
+
+        if len(episode_summaries) >= 2:
+            ids_to_remove = self._find_duplicate_episodes(episode_summaries)
+            if ids_to_remove:
+                for ep_id in ids_to_remove:
+                    try:
+                        ep = Episode.objects.get(id=ep_id, chapter__course=course)
+                        print(f"Duplicate content removed: {ep.title}")
+                        ep.delete()
+                    except Episode.DoesNotExist:
+                        pass
+                print(f"Removed {len(ids_to_remove)} duplicate episodes")
+            else:
+                print("No duplicate content found")
 
         # Cleanup: Remove chapters with no episodes left
         self._cleanup_empty_chapters(course)
