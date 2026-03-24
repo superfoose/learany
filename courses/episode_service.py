@@ -14,14 +14,22 @@ class EpisodeContentService:
     def get_youtube_transcript(self, video_id):
         """Fetch YouTube transcript for a video"""
         try:
-            transcript_list = self.youtube_transcript_api.get_transcript(video_id)
+            transcript_list = self.youtube_transcript_api.fetch(video_id)
             full_text = ""
             for snippet in transcript_list:
-                full_text += snippet['text'] + " "
+                full_text += snippet.text + " "
             return full_text.strip()
-        except Exception as e:
-            print(f"Error fetching transcript for {video_id}: {e}")
-            return None
+        except Exception:
+            # Fallback to older API style
+            try:
+                transcript_list = self.youtube_transcript_api.get_transcript(video_id)
+                full_text = ""
+                for snippet in transcript_list:
+                    full_text += snippet['text'] + " "
+                return full_text.strip()
+            except Exception as e:
+                print(f"Error fetching transcript for {video_id}: {e}")
+                return None
 
     def ask_chatgpt(self, prompt, system_message="You are a helpful educational assistant."):
         """Helper method to query OpenAI"""

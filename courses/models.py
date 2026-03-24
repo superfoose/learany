@@ -1,18 +1,21 @@
 
 from django.db import models
 from django.contrib.auth.models import User
+import uuid
 
 # Temporary fix for models.py - add null=True temporarily
 class Course(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='courses', null=True, blank=True)  # Temporary: allow null
-    title = models.CharField(max_length=200)
-    subject = models.CharField(max_length=100)
+    title = models.CharField(max_length=500)
+    subject = models.CharField(max_length=300)
     level = models.CharField(max_length=20, choices=[
         ('Intro', 'Introduction'),
         ('Intermediate', 'Intermediate'),
         ('Advanced', 'Advanced')
     ])
     length = models.CharField(max_length=50)
+    share_token = models.UUIDField(default=uuid.uuid4, unique=True)
+    original_prompt = models.CharField(max_length=500, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -28,7 +31,7 @@ class Course(models.Model):
 
 class Chapter(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='chapters')
-    title = models.CharField(max_length=200)
+    title = models.CharField(max_length=500)
     order = models.PositiveIntegerField()
 
     class Meta:
@@ -40,10 +43,10 @@ class Chapter(models.Model):
 
 class Episode(models.Model):
     chapter = models.ForeignKey(Chapter, on_delete=models.CASCADE, related_name='episodes')
-    title = models.CharField(max_length=200)
-    youtube_search_query = models.CharField(max_length=200)
+    title = models.CharField(max_length=500)
+    youtube_search_query = models.CharField(max_length=500)
     youtube_video_id = models.CharField(max_length=50, blank=True, null=True)
-    youtube_video_title = models.CharField(max_length=200, blank=True, null=True)
+    youtube_video_title = models.CharField(max_length=500, blank=True, null=True)
     youtube_video_url = models.URLField(blank=True, null=True)
     view_count = models.BigIntegerField(blank=True, null=True)
     like_count = models.BigIntegerField(blank=True, null=True)
@@ -112,10 +115,19 @@ class QuizQuestion(models.Model):
 
 
 
-#First time user:
-# Add this to your models.py file
+class CourseProgress(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='course_progress')
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='progress')
+    last_episode = models.ForeignKey(Episode, on_delete=models.SET_NULL, null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
-# ADD THIS TO THE END OF YOUR EXISTING models.py file:
+    class Meta:
+        unique_together = ('user', 'course')
+        ordering = ['-updated_at']
+
+    def __str__(self):
+        return f"{self.user.username} - {self.course.title} - {self.last_episode}"
+
 
 from django.db.models.signals import post_save
 from django.dispatch import receiver

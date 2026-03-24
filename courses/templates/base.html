@@ -5,57 +5,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Learnany{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Learnany - AI-powered personalized learning platform that creates structured courses from YouTube's best educational content.{% endblock %}">
+    <meta property="og:site_name" content="Learnany">
+    <link rel="canonical" href="https://learany-production.up.railway.app{{ request.path }}">
+    {% block meta_tags %}{% endblock %}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-blue: #0056b3;
             --secondary-blue: #007bff;
             --primary-orange: #ff6b35;
             --secondary-orange: #ff8c42;
-            --light-gray: #f8f9fa;
-            --dark-gray: #343a40;
+            --light-gray: #f5f7fa;
+            --dark-gray: #1a1a2e;
+            --card-bg: #ffffff;
+            --border-color: #e8ecf1;
+        }
+
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             background-color: var(--light-gray);
+            color: #2d3748;
+            line-height: 1.6;
         }
 
         .navbar {
-            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: rgba(0, 86, 179, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+            padding: 0.8rem 0;
         }
 
         .navbar-brand {
-            font-weight: bold;
-            font-size: 1.5rem;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar .nav-link {
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .navbar .nav-link:hover {
+            background: rgba(255,255,255,0.1);
         }
 
         .btn-primary {
             background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
             border: none;
-            padding: 12px 30px;
+            padding: 12px 28px;
             font-weight: 600;
-            border-radius: 25px;
-            transition: all 0.3s ease;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+            letter-spacing: -0.2px;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.35);
+            background: linear-gradient(135deg, #ff5722, var(--primary-orange));
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline-primary {
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.25s ease;
         }
 
         .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
             transition: all 0.3s ease;
+            background: var(--card-bg);
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
         }
 
         .gradient-bg {
@@ -71,50 +117,75 @@
             border-color: var(--primary-orange) !important;
         }
 
-        .form-control:focus {
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1.5px solid var(--border-color);
+            padding: 0.7rem 1rem;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
             border-color: var(--primary-orange);
-            box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
         }
 
         .chapter-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #4a90d9 100%);
             color: white;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
+            border: none;
         }
 
         .episode-item {
             background: white;
-            border-left: 4px solid var(--primary-orange);
-            margin-bottom: 10px;
-            transition: all 0.3s ease;
+            border-left: 3px solid var(--primary-orange);
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+            border-radius: 0 12px 12px 0;
         }
 
         .episode-item:hover {
             border-left-color: var(--primary-blue);
-            background-color: #f8f9fa;
+            background-color: #f8fafc;
+            transform: translateX(4px);
         }
 
         .stats-badge {
             background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
             color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-size: 0.8rem;
             font-weight: 600;
+            letter-spacing: -0.2px;
         }
 
         .hero-section {
-            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            background: linear-gradient(135deg, #003d82, var(--primary-blue), var(--secondary-blue));
             color: white;
-            padding: 60px 0;
-            margin-bottom: 40px;
+            padding: 70px 0;
+            margin-bottom: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+            border-radius: 50%;
         }
 
         .video-container {
             position: relative;
             width: 100%;
             height: 0;
-            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            padding-bottom: 56.25%;
         }
 
         .video-container iframe {
@@ -123,7 +194,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            border-radius: 10px;
+            border-radius: 12px;
         }
 
         .progress-bar {
@@ -132,47 +203,87 @@
 
         .sidebar {
             background: white;
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
             max-height: 80vh;
             overflow-y: auto;
         }
 
         .sidebar::-webkit-scrollbar {
-            width: 6px;
+            width: 5px;
         }
 
         .sidebar::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
+            background: transparent;
         }
 
         .sidebar::-webkit-scrollbar-thumb {
-            background: var(--primary-orange);
+            background: #ddd;
             border-radius: 10px;
         }
 
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-orange);
+        }
+
         .footer-links a {
-            color: white;
+            color: rgba(255,255,255,0.8);
             text-decoration: none;
-            margin: 0 10px;
-            transition: color 0.3s ease;
+            margin: 0 12px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
         .footer-links a:hover {
             color: var(--primary-orange);
-            text-decoration: underline;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        h1, h2, h3, h4, h5 {
+            letter-spacing: -0.3px;
+            font-weight: 700;
+        }
+
+        .lead {
+            font-weight: 400;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .accordion-button {
+            font-weight: 500;
+            border-radius: 12px !important;
+        }
+
+        .accordion-item {
+            border-radius: 12px !important;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .badge {
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            padding: 0.4em 0.8em;
+            border-radius: 8px;
         }
     </style>
 </head>
 <body>
+{% if not has_active_subscription %}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6260947986056554"
      crossorigin="anonymous"></script>
+{% endif %}
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'course_generator_form' %}">
+            <a class="navbar-brand" href="{% if user.is_authenticated %}{% url 'course_generator_form' %}{% else %}{% url 'home' %}{% endif %}">
                 <i class="fas fa-graduation-cap me-2"></i>
                 Learnany
             </a>
@@ -182,10 +293,32 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'course_generator_form' %}">
-                            <i class="fas fa-home"></i> Home
-                        </a>
+                        <a class="nav-link" href="{% url 'about_page' %}">About</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'blog_index' %}">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact_page' %}">Contact</a>
+                    </li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'course_generator_form' %}">
+                                <i class="fas fa-home"></i> My Courses
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'account_logout' %}">
+                                <i class="fas fa-sign-out-alt"></i> Sign Out
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-outline-light btn-sm px-3 ms-2" href="/accounts/google/login/?process=login&next=/app/">
+                                <i class="fab fa-google me-1"></i> Sign in with Google
+                            </a>
+                        </li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
@@ -221,15 +354,11 @@
                 </div>
                 <div class="col-md-6 text-center text-md-end">
                     <div class="footer-links">
-                        <a href="{% url 'terms_of_use' %}">
-                            <i class="fas fa-file-contract me-1"></i>Terms of Use
-                        </a>
-                        <a href="{% url 'privacy_policy' %}">
-                            <i class="fas fa-shield-alt me-1"></i>Privacy Policy
-                        </a>
-                        <a href="mailto:gabbaytrading@gmail.com">
-                            <i class="fas fa-envelope me-1"></i>Contact
-                        </a>
+                        <a href="{% url 'about_page' %}">About</a>
+                        <a href="{% url 'blog_index' %}">Blog</a>
+                        <a href="{% url 'contact_page' %}">Contact</a>
+                        <a href="{% url 'terms_of_use' %}">Terms</a>
+                        <a href="{% url 'privacy_policy' %}">Privacy</a>
                     </div>
                 </div>
             </div>

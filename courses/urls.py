@@ -70,6 +70,11 @@ urlpatterns = [
 
 
     path('landing/', views.landing_page, name='landing_page'),
+    path('about/', views.about_page, name='about_page'),
+    path('contact/', views.contact_page, name='contact_page'),
+    path('blog/', views.blog_index, name='blog_index'),
+    path('blog/<slug:slug>/', views.blog_article, name='blog_article'),
+    path('sitemap.xml', views.sitemap_xml, name='sitemap'),
 
     # Terms and Privacy routes
     path('terms-of-use/', views.terms_of_use, name='terms_of_use'),
@@ -92,4 +97,9 @@ urlpatterns = [
     path('episode/<int:episode_id>/generate-notes/', views.generate_episode_notes, name='generate_episode_notes'),
     path('episode/<int:episode_id>/get-summary/', views.get_episode_summary, name='get_episode_summary'),
     path('episode/<int:episode_id>/get-quiz/', views.get_episode_quiz, name='get_episode_quiz'),
+
+    # Share course
+    path('course/<int:course_id>/share/', views.share_course, name='share_course'),
+    path('shared/<uuid:share_token>/', views.shared_course_preview, name='shared_course_preview'),
+    path('shared/<uuid:share_token>/clone/', views.clone_shared_course, name='clone_shared_course'),
 ]

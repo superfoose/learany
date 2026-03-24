@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} | Learnany{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white text-center mb-5">
+    <div class="container">
+        <div class="mb-3">
+            <span class="badge" style="background: rgba(255,255,255,0.2); font-size: 0.85rem; padding: 8px 16px; border-radius: 20px;">
+                <i class="fas fa-share-alt me-1"></i>Shared Course
+            </span>
+        </div>
+        <h1 class="display-4 fw-bold">{{ course.title }}</h1>
+        {% if course.original_prompt %}
+            <p class="mt-2 mb-0" style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">
+                <i class="fas fa-search me-1"></i>Based on: "{{ course.original_prompt }}"
+            </p>
+        {% endif %}
+        <p class="lead mt-3">
+            Master <strong>{{ course.subject }}</strong> with this {{ course.level|lower }} level course. Takes ~{{ course.length }} to complete.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-4 mb-4">
+            <span class="stats-badge"><i class="fas fa-signal me-1"></i>{{ course.level }}</span>
+            <span class="stats-badge"><i class="fas fa-clock me-1"></i>{{ course.length }}</span>
+            <span class="stats-badge"><i class="fas fa-list me-1"></i>{{ chapters.count }} Chapters</span>
+            <span class="stats-badge"><i class="fas fa-play me-1"></i>{{ total_episodes }} Episodes</span>
+        </div>
+
+        {% if is_owner %}
+            <a href="{% url 'course_detail' course.id %}" class="btn btn-primary btn-lg mt-2">
+                <i class="fas fa-arrow-right me-2"></i>Go to My Course
+            </a>
+        {% elif already_added %}
+            <div class="alert alert-info d-inline-block mt-3" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; border-radius: 12px;">
+                <i class="fas fa-check-circle me-2"></i>You already have this course in your library!
+            </div>
+        {% elif user.is_authenticated %}
+            <form method="post" action="{% url 'clone_shared_course' share_token %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-lg mt-2">
+                    <i class="fas fa-plus me-2"></i>Add to My Library
+                </button>
+            </form>
+        {% else %}
+            <a href="{% url 'account_login' %}" class="btn btn-primary btn-lg mt-2">
+                <i class="fas fa-sign-in-alt me-2"></i>Sign In to Add This Course
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Course Content Preview -->
+<div class="container">
+    <h2 class="mb-4 text-center" style="color: var(--dark-gray);">
+        <i class="fas fa-list-alt me-2 text-orange"></i>Course Content
+    </h2>
+
+    {% for chapter in chapters %}
+        <div class="card mb-4" style="border: none; overflow: hidden;">
+            <div class="card-header py-3" style="background: linear-gradient(135deg, var(--primary-blue), #4a90d9); border: none;">
+                <h5 class="mb-0 text-white d-flex justify-content-between align-items-center">
+                    <span><i class="fas fa-folder-open me-2"></i> Chapter {{ forloop.counter }}: {{ chapter.title }}</span>
+                    <span class="badge" style="background: rgba(255,255,255,0.2); font-size: 0.75rem;">{{ chapter.episodes.count }} episodes</span>
+                </h5>
+            </div>
+
+            <div class="card-body p-0" style="background: #fff;">
+                {% for episode in chapter.episodes.all %}
+                    <div class="d-flex align-items-center p-3 {% if not forloop.last %}border-bottom{% endif %}" style="border-left: 3px solid var(--primary-orange); transition: all 0.2s ease;">
+                        <div class="d-flex align-items-center flex-grow-1">
+                            <div class="me-3" style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange)); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-play text-white" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0" style="color: #2d3748; font-weight: 600; font-size: 0.95rem;">{{ episode.title }}</h6>
+                                {% if episode.view_count %}
+                                    <small class="text-muted">
+                                        <i class="fas fa-eye me-1"></i>{{ episode.view_count|floatformat:0 }} views
+                                    </small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+
+    <!-- Course Stats -->
+    <div class="row text-center mt-5 g-3">
+        <div class="col-6 col-md-3">
+            <div class="card h-100" style="border: 1px solid var(--border-color);">
+                <div class="card-body py-4">
+                    <i class="fas fa-book fa-2x text-orange mb-2"></i>
+                    <h4 class="mb-0" style="color: var(--dark-gray);">{{ chapters.count }}</h4>
+                    <small class="text-muted">Chapters</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100" style="border: 1px solid var(--border-color);">
+                <div class="card-body py-4">
+                    <i class="fas fa-video fa-2x text-orange mb-2"></i>
+                    <h4 class="mb-0" style="color: var(--dark-gray);">{{ total_episodes }}</h4>
+                    <small class="text-muted">Episodes</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100" style="border: 1px solid var(--border-color);">
+                <div class="card-body py-4">
+                    <i class="fas fa-clock fa-2x text-orange mb-2"></i>
+                    <h4 class="mb-0" style="color: var(--dark-gray);">{{ course.length }}</h4>
+                    <small class="text-muted">Duration</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100" style="border: 1px solid var(--border-color);">
+                <div class="card-body py-4">
+                    <i class="fas fa-signal fa-2x text-orange mb-2"></i>
+                    <h4 class="mb-0" style="color: var(--dark-gray);">{{ course.level }}</h4>
+                    <small class="text-muted">Level</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center my-5">
+        {% if not user.is_authenticated %}
+            <a href="{% url 'account_login' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-sign-in-alt me-2"></i>Sign In to Add This Course
+            </a>
+        {% elif not is_owner and not already_added %}
+            <form method="post" action="{% url 'clone_shared_course' share_token %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus me-2"></i>Add to My Library
+                </button>
+            </form>
+        {% endif %}
+        <a href="{% url 'home' %}" class="btn btn-outline-primary btn-lg ms-3">
+            <i class="fas fa-home me-2"></i>Go to Learnany
+        </a>
+    </div>
+</div>
+{% endblock %}

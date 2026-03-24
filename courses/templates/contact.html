@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Learnany{% endblock %}
+
+{% block meta_tags %}
+<meta name="description" content="Get in touch with the Learnany team. We're here to help with questions about our AI-powered learning platform.">
+{% endblock %}
+
+{% block content %}
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Contact Us</h1>
+        <p class="lead mb-0">We'd love to hear from you</p>
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="row mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="card p-4 text-center h-100">
+                        <i class="fas fa-envelope fa-2x text-orange mb-3"></i>
+                        <h5>Email Us</h5>
+                        <p class="mb-0"><a href="mailto:gabbaytrading@gmail.com">gabbaytrading@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card p-4 text-center h-100">
+                        <i class="fas fa-clock fa-2x text-orange mb-3"></i>
+                        <h5>Response Time</h5>
+                        <p class="mb-0">We typically respond within 24-48 hours</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card p-4 text-center h-100">
+                        <i class="fas fa-question-circle fa-2x text-orange mb-3"></i>
+                        <h5>FAQ</h5>
+                        <p class="mb-0"><a href="{% url 'landing_page' %}#faqAccordion">Check our FAQ section</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="mb-4">Frequently Asked Topics</h2>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-user-plus text-orange me-2"></i>Account & Login Issues</h5>
+                <p>Learnany uses Google authentication for secure, password-free sign-in. If you're having trouble logging in, make sure you're using a valid Google account and that pop-ups are not blocked in your browser. Clear your browser cookies and try again if the issue persists.</p>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-credit-card text-orange me-2"></i>Billing & Subscriptions</h5>
+                <p>Premium subscriptions are managed through Stripe, a secure payment processor. You can manage your subscription, update payment methods, or cancel anytime through the billing portal accessible from your dashboard. Refund requests are handled on a case-by-case basis within 7 days of purchase.</p>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-book text-orange me-2"></i>Course Generation</h5>
+                <p>Courses are generated using AI that analyzes YouTube's educational content library. Generation typically takes 1-2 minutes. If a course fails to generate, try a more specific topic or different phrasing. Some niche topics may have limited video content available.</p>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-shield-alt text-orange me-2"></i>Privacy & Data</h5>
+                <p>We take your privacy seriously. We only collect information necessary to provide our service — your Google account email and name for authentication, and your course data. We never sell personal data to third parties. Read our full <a href="{% url 'privacy_policy' %}">Privacy Policy</a> for details.</p>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-bug text-orange me-2"></i>Report a Bug</h5>
+                <p>Found something that doesn't work correctly? We appreciate bug reports — they help us improve Learnany for everyone. Please email us with a description of the issue, what you expected to happen, and any error messages you saw. Screenshots are always helpful.</p>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h5><i class="fas fa-handshake text-orange me-2"></i>Partnerships & Business Inquiries</h5>
+                <p>Interested in partnering with Learnany or integrating our technology? We're open to collaborations with educational institutions, content creators, and technology companies. Reach out via email with your proposal and we'll get back to you promptly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
