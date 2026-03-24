@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMates | AI for Mortgage Lenders</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #050505; /* Deep black background */
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* UTILITIES */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .text-center { text-align: center; }
+        .text-blue { color: #4F8CFF; }
+        .tag {
+            color: #4F8CFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            background-color: #2F54EB; /* The bright blue from the screenshot */
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .btn:hover {
+            background-color: #4066ff;
+            transform: translateY(-2px);
+        }
+
+        /* GRADIENT BACKGROUND EFFECT */
+        .glow-bg {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(47, 84, 235, 0.4) 0%, rgba(5, 5, 5, 0) 70%);
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 10;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-icon {
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #2F54EB, #00C2FF);
+            border-radius: 50%;
+        }
+        .nav-links a {
+            margin-left: 20px;
+            color: #aaa;
+        }
+        .nav-links a:hover { color: #fff; }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            color: #a1a1aa;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+
+        /* SECTIONS GENERAL */
+        section {
+            padding: 80px 0;
+        }
+
+        /* SOLUTION SECTION */
+        .solution h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .solution p {
+            color: #a1a1aa;
+            font-size: 1.2rem;
+            max-width: 500px;
+        }
+
+        /* PROBLEM SECTION (Grid) */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+        .problem-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+        }
+        .problem-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+        }
+        .problem-list li::before {
+            content: "•";
+            color: #2F54EB;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        .capacity-stat {
+            margin-top: 30px;
+            padding: 20px;
+            background: #111;
+            border-radius: 8px;
+            border: 1px solid #222;
+        }
+
+        /* RESULTS SECTION */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .result-card {
+            background: #0a0a0a;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #1a1a1a;
+        }
+        .result-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2F54EB;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* HOW IT WORKS (Timeline/Steps) */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .step {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            padding: 40px;
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .step h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .step-list li {
+            margin-bottom: 8px;
+            color: #ccc;
+            padding-left: 20px;
+            position: relative;
+        }
+        .step-list li::before {
+            content: "✓";
+            color: #2F54EB;
+            position: absolute;
+            left: 0;
+        }
+
+        /* AUDIT / CTA SECTION */
+        .audit-section {
+            text-align: center;
+            background: linear-gradient(180deg, #050505 0%, #0a0a1a 100%);
+        }
+        .audit-list {
+            display: inline-block;
+            text-align: left;
+            margin: 30px auto;
+        }
+        .audit-list li { margin-bottom: 10px; color: #ccc; }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #222;
+            padding: 60px 0;
+            margin-top: 60px;
+        }
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .team-member { text-align: center; }
+        .team-name { font-weight: 700; display: block; }
+        .team-role { color: #666; font-size: 0.9rem; }
+        .footer-logo {
+            text-align: center;
+            opacity: 0.5;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .problem-grid, .step { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Hide links on mobile for simplicity */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                AutoMates
+            </div>
+            <div class="nav-links">
+                <a href="#">Blog</a>
+                <a href="mailto:contact@automates.com">Contact</a>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <h1>AI 'Auto Mates' for<br>Mortgage Lenders</h1>
+            <p>We build custom AI workflows, systems, and bots that eliminate the repetitive, time-wasting tasks draining your firm’s billable hours - fully compliant, custom, and risk-free.</p>
+
+            <button class="btn" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/automates-co-ai'});return false;">Schedule</button>
+        </header>
+
+        <section class="solution">
+            <span class="tag">OUR SOLUTION</span>
+            <h2>Send us your business's workflow, we'll automate it.</h2>
+            <p>Let your business run itself using our custom solutions to email dependent corporations.</p>
+        </section>
+
+        <section>
+            <span class="tag">THE PROBLEM</span>
+            <h2>Where Your Hours Are Disappearing</h2>
+            <p style="color: #666; margin-bottom: 20px;">If your team is like most firms, you lose 20–40% of your day to tasks that produce zero billable value.</p>
+
+            <div class="problem-grid">
+                <div class="problem-column">
+                    <ul class="problem-list">
+                        <li>Manual data entry</li>
+                        <li>Chasing clients for documents</li>
+                        <li>Repeating the same email replies</li>
+                        <li>Status updates between departments</li>
+                        <li>Moving info between software</li>
+                        <li>Billing prep</li>
+                        <li>Onboarding forms</li>
+                        <li>Creating reports by hand</li>
+                    </ul>
+                </div>
+                <div class="problem-column">
+                    <h3>All of that leads to:</h3>
+                    <ul class="problem-list" style="border-left: 1px solid #222; padding-left: 20px;">
+                        <li>Higher stress</li>
+                        <li>Lower profitability</li>
+                        <li>Growing backlog</li>
+                        <li>Slower turnaround</li>
+                        <li>Lost billable hours</li>
+                        <li>Needing to hire more people just to keep up</li>
+                    </ul>
+                    <div class="capacity-stat">
+                        <strong style="color: #fff">Reality Check:</strong><br>
+                        <span style="color: #666">You’re probably operating at 60–70% of your real capacity.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="text-center" style="margin-bottom: 50px;">
+                <h2>What Happens When Auto Mates Take Over</h2>
+                <p style="color:#666">Our clients typically see</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="result-number">30–50%</span>
+                    more billable hours captured
+                </div>
+                <div class="result-card">
+                    <span class="result-number">50–100</span>
+                    hours saved per month per automation
+                </div>
+                <div class="result-card">
+                    <span class="result-number">100%</span>
+                    Faster client turnaround
+                </div>
+                <div class="result-card">
+                    <span class="result-number">ROI</span>
+                    Scaling without hiring & better morale
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <span class="tag">HOW IT WORKS</span>
+
+            <div class="steps-container">
+                <div class="step">
+                    <div>
+                        <h3>1. We eliminate your most painful workflow immediately.</h3>
+                        <p style="color:#666">Start small, see results fast.</p>
+                    </div>
+                    <div>
+                        <strong style="color: white; display:block; margin-bottom:10px;">You get:</strong>
+                        <ul class="step-list">
+                            <li>1 custom AI Auto Mate</li>
+                            <li>50–100 hours saved per month</li>
+                            <li>Measurable ROI in under two weeks</li>
+                            <li>No disruption to your team</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div>
+                        <h3>2. We audit every department and build a full suite.</h3>
+                        <p style="color:#666">We automate: Client intake, Document collection, Follow-ups, Data movement, Contractor communication, Reporting, Billing workflows.</p>
+                    </div>
+                    <div>
+                        <strong style="color: white; display:block; margin-bottom:10px;">You get:</strong>
+                        <ul class="step-list">
+                            <li>30–50% more billable hours captured firm-wide</li>
+                            <li>A firm that grows without hiring</li>
+                            <li>Smooth handoffs and fewer mistakes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div>
+                        <h3>3. Your Auto Mates are living systems.</h3>
+                        <p style="color:#666">Your team does nothing. We keep everything running.</p>
+                    </div>
+                    <div>
+                        <strong style="color: white; display:block; margin-bottom:10px;">We handle:</strong>
+                        <ul class="step-list">
+                            <li>Monitoring & Reliability checks</li>
+                            <li>Fixes & Improvements</li>
+                            <li>Retraining AI logic</li>
+                            <li>Quarterly optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="audit-section">
+            <h2>Want to see how many billable hours you’re losing?</h2>
+            <p style="color:#666; margin-top:10px;">I’ll run a free “Time Leak Audit” and show you exactly:</p>
+
+            <ul class="audit-list">
+                <li>• How many hours your firm is wasting</li>
+                <li>• Where the bottlenecks are</li>
+                <li>• How much revenue you’re leaving on the table</li>
+                <li>• Which Auto Mates would solve it</li>
+            </ul>
+
+            <div style="margin-top: 30px;">
+                <p style="margin-bottom: 20px; font-weight: 600;">No fluff. Just data.</p>
+                <button class="btn" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/automates-co-ai'});return false;">Book Your Audit</button>
+            </div>
+        </section>
+
+        <footer>
+            <div class="team-grid">
+                <div class="team-member">
+                    <span class="team-name">David Gabbay</span>
+                    <span class="team-role">Founder</span>
+                </div>
+                <div class="team-member">
+                    <span class="team-name">Eitan Jacobs</span>
+                    <span class="team-role">Founder</span>
+                </div>
+                <div class="team-member">
+                    <span class="team-name">Tamir Morris</span>
+                    <span class="team-role">Strategic Advisor</span>
+                </div>
+            </div>
+
+            <div class="footer-logo">
+                <div class="logo" style="justify-content: center;">
+                    <div class="logo-icon"></div>
+                    AutoMates
+                </div>
+                <p style="font-size: 0.8rem; margin-top: 10px;">Automate your business.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</body>
+</html>
