@@ -7,6 +7,11 @@
 <section class="hero-section text-white text-center mb-5">
     <div class="container">
         <h1 class="display-4 fw-bold">{{ course.title }}</h1>
+        {% if course.original_prompt %}
+            <p class="mt-2 mb-0" style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">
+                <i class="fas fa-search me-1"></i>Based on: "{{ course.original_prompt }}"
+            </p>
+        {% endif %}
         <p class="lead mt-3">
             Master <strong>{{ course.subject }}</strong> with this {{ course.level|lower }} level course. Takes ~{{ course.length }} to complete.
         </p>
@@ -126,6 +131,9 @@
 
     <!-- Call to Action -->
     <div class="text-center my-5">
+        <button onclick="shareCourse()" class="btn btn-outline-success me-3" style="padding: 10px 24px;">
+            <i class="fas fa-share-alt me-2"></i>Share Course
+        </button>
         <a href="{% url 'course_generator_form' %}" class="btn btn-outline-primary me-3" style="padding: 10px 24px;">
             <i class="fas fa-plus me-2"></i>Create Another Course
         </a>
@@ -135,5 +143,52 @@
             </a>
         {% endif %}
     </div>
+
+    <!-- Share Modal -->
+    <div class="modal fade" id="shareModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border: none; border-radius: 16px;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-share-alt me-2 text-orange"></i>Share This Course</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-3">Anyone with this link can add this course to their library.</p>
+                    <div class="input-group">
+                        <input type="text" id="shareLink" class="form-control" readonly style="border-radius: 10px 0 0 10px; background: #f8f9fa;">
+                        <button class="btn btn-primary" onclick="copyShareLink()" style="border-radius: 0 10px 10px 0;">
+                            <i class="fas fa-copy me-1"></i>Copy
+                        </button>
+                    </div>
+                    <div id="copyConfirm" class="text-success mt-2 d-none">
+                        <i class="fas fa-check me-1"></i>Link copied to clipboard!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<script>
+function shareCourse() {
+    fetch("{% url 'share_course' course.id %}")
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('shareLink').value = data.share_url;
+                new bootstrap.Modal(document.getElementById('shareModal')).show();
+            }
+        });
+}
+
+function copyShareLink() {
+    const link = document.getElementById('shareLink');
+    navigator.clipboard.writeText(link.value).then(() => {
+        document.getElementById('copyConfirm').classList.remove('d-none');
+        setTimeout(() => {
+            document.getElementById('copyConfirm').classList.add('d-none');
+        }, 3000);
+    });
+}
+</script>
 {% endblock %}

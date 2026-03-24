@@ -336,13 +336,29 @@ def generate_course(request):
         level = request.POST.get('level')
 
         try:
+            # Generate AI title
+            from openai import OpenAI
+            try:
+                openai_client = OpenAI(api_key=settings.OPENAI_API_KEY)
+                title_response = openai_client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[
+                        {"role": "system", "content": "You generate short, catchy course titles. Respond with ONLY the title, nothing else. Keep it under 60 characters."},
+                        {"role": "user", "content": f"Generate a catchy course title for a {level} level course about: {subject}"}
+                    ]
+                )
+                ai_title = title_response.choices[0].message.content.strip().strip('"\'')
+            except Exception:
+                ai_title = f"{subject} Course - {level} Level"
+
             # Create course instance associated with the current user
             course = Course.objects.create(
-                user=request.user,  # Associate with current user
-                title=f"{subject} Course - {level} Level",
+                user=request.user,
+                title=ai_title,
                 subject=subject,
                 level=level,
-                length=length
+                length=length,
+                original_prompt=subject,
             )
 
             # Generate course structure
@@ -958,6 +974,93 @@ def sitemap_xml(request):
     return HttpResponse(xml, content_type='application/xml')
 
 
+@login_required
+def share_course(request, course_id):
+    """Get share link for a course"""
+    course = get_object_or_404(Course, id=course_id, user=request.user)
+    share_url = request.build_absolute_uri(f'/shared/{course.share_token}/')
+    return JsonResponse({'success': True, 'share_url': share_url})
+
+
+def shared_course_preview(request, share_token):
+    """Public preview of a shared course"""
+    course = get_object_or_404(Course, share_token=share_token)
+    chapters = course.chapters.all()
+    total_episodes = sum(chapter.episodes.count() for chapter in chapters)
+
+    # Check if user already has this course
+    already_added = False
+    if request.user.is_authenticated:
+        already_added = Course.objects.filter(
+            user=request.user, share_token=share_token
+        ).exists() or course.user == request.user
+
+    context = {
+        'course': course,
+        'chapters': chapters,
+        'total_episodes': total_episodes,
+        'share_token': share_token,
+        'already_added': already_added,
+        'is_owner': request.user == course.user if request.user.is_authenticated else False,
+    }
+    return render(request, 'shared_course.html', context)
+
+
+@login_required
+def clone_shared_course(request, share_token):
+    """Clone a shared course into the current user's library"""
+    if request.method == 'POST':
+        original_course = get_object_or_404(Course, share_token=share_token)
+
+        # Don't clone your own course
+        if original_course.user == request.user:
+            messages.info(request, 'This is already your course!')
+            return redirect('course_detail', course_id=original_course.id)
+
+        # Check if already cloned (by checking if user has a course with same title + subject)
+        existing = Course.objects.filter(
+            user=request.user,
+            title=original_course.title,
+            subject=original_course.subject,
+        ).first()
+        if existing:
+            messages.info(request, 'You already have this course in your library!')
+            return redirect('course_detail', course_id=existing.id)
+
+        # Clone the course
+        new_course = Course.objects.create(
+            user=request.user,
+            title=original_course.title,
+            subject=original_course.subject,
+            level=original_course.level,
+            length=original_course.length,
+            original_prompt=original_course.original_prompt,
+        )
+
+        # Clone chapters and episodes
+        for chapter in original_course.chapters.all():
+            new_chapter = Chapter.objects.create(
+                course=new_course,
+                title=chapter.title,
+                order=chapter.order,
+            )
+            for episode in chapter.episodes.all():
+                Episode.objects.create(
+                    chapter=new_chapter,
+                    title=episode.title,
+                    youtube_search_query=episode.youtube_search_query,
+                    youtube_video_id=episode.youtube_video_id,
+                    youtube_video_title=episode.youtube_video_title,
+                    youtube_video_url=episode.youtube_video_url,
+                    view_count=episode.view_count,
+                    like_count=episode.like_count,
+                    order=episode.order,
+                )
+
+        messages.success(request, 'Course added to your library!')
+        return redirect('course_detail', course_id=new_course.id)
+
+    return redirect('home')
 
 
 
