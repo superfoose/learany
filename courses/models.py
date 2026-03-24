@@ -1,6 +1,7 @@
 
 from django.db import models
 from django.contrib.auth.models import User
+import uuid
 
 # Temporary fix for models.py - add null=True temporarily
 class Course(models.Model):
@@ -13,6 +14,8 @@ class Course(models.Model):
         ('Advanced', 'Advanced')
     ])
     length = models.CharField(max_length=50)
+    share_token = models.UUIDField(default=uuid.uuid4, unique=True)
+    original_prompt = models.CharField(max_length=500, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
