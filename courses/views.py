@@ -336,18 +336,39 @@ def generate_course(request):
         level = request.POST.get('level')
 
         try:
-            # Generate AI title
+            # Generate AI title with relevance check
             from openai import OpenAI
             try:
                 openai_client = OpenAI(api_key=settings.OPENAI_API_KEY)
                 title_response = openai_client.chat.completions.create(
                     model="gpt-4o-mini",
                     messages=[
-                        {"role": "system", "content": "You generate short, catchy course titles. Respond with ONLY the title, nothing else. Keep it under 60 characters."},
+                        {"role": "system", "content": "You generate short, catchy course titles. Respond with ONLY the title, nothing else. Keep it under 60 characters. The title MUST clearly relate to the topic the user asked about."},
                         {"role": "user", "content": f"Generate a catchy course title for a {level} level course about: {subject}"}
                     ]
                 )
                 ai_title = title_response.choices[0].message.content.strip().strip('"\'')
+
+                # Relevance check - ask AI if the title matches the subject
+                check_response = openai_client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[
+                        {"role": "system", "content": "You check if a course title is relevant to the requested topic. Reply ONLY with 'YES' or 'NO'."},
+                        {"role": "user", "content": f"Is this course title relevant to the topic?\nTopic: {subject}\nTitle: {ai_title}"}
+                    ]
+                )
+                is_relevant = check_response.choices[0].message.content.strip().upper().startswith('YES')
+
+                if not is_relevant:
+                    # Regenerate with stricter prompt
+                    title_response = openai_client.chat.completions.create(
+                        model="gpt-4o-mini",
+                        messages=[
+                            {"role": "system", "content": f"Generate a short course title (under 60 characters) that is DIRECTLY about '{subject}'. The title must contain words clearly related to '{subject}'. Respond with ONLY the title."},
+                            {"role": "user", "content": f"Course title for {level} level course about: {subject}"}
+                        ]
+                    )
+                    ai_title = title_response.choices[0].message.content.strip().strip('"\'')
             except Exception:
                 ai_title = f"{subject} Course - {level} Level"
 
