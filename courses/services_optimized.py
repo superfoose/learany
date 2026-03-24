@@ -71,6 +71,21 @@ class OptimizedCourseGeneratorService:
         # Weighted score: views matter, but likes indicate quality
         return views + (likes * 10)
 
+    def _is_title_relevant(self, video_title, search_query):
+        """Check if a YouTube video title is relevant to the episode topic"""
+        try:
+            response = self.openai_client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[
+                    {"role": "system", "content": "You check if a YouTube video title is relevant to a search topic. Reply ONLY with 'YES' or 'NO'."},
+                    {"role": "user", "content": f"Is this video title relevant to the topic?\nTopic: {search_query}\nVideo title: {video_title}"}
+                ]
+            )
+            return response.choices[0].message.content.strip().upper().startswith('YES')
+        except Exception:
+            # If check fails, assume relevant to avoid dropping videos unnecessarily
+            return True
+
     def youtube_search_single(self, query):
         """Search YouTube and return the best quality video (not a short, not a duplicate)"""
         try:
@@ -115,10 +130,16 @@ class OptimizedCourseGeneratorService:
                 if video_details['duration_seconds'] > 7200:
                     continue
 
+                # Check if the video title is relevant to the episode topic
+                video_title = item['snippet']['title']
+                if not self._is_title_relevant(video_title, query):
+                    print(f"Skipping irrelevant video: '{video_title}' for query: '{query}'")
+                    continue
+
                 score = self._score_video(video_details)
                 candidates.append({
                     'video_id': vid,
-                    'title': item['snippet']['title'],
+                    'title': video_title,
                     'url': f'https://www.youtube.com/watch?v={vid}',
                     'view_count': video_details['view_count'],
                     'like_count': video_details['like_count'],

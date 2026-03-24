@@ -8,11 +8,11 @@
     <div class="container">
         <h1 class="display-4 fw-bold">{{ course.title }}</h1>
         {% if course.original_prompt %}
-            <p class="mt-2 mb-0" style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">
-                <i class="fas fa-search me-1"></i>Based on: "{{ course.original_prompt }}"
+            <p class="mt-2 mb-0" style="color: rgba(255,255,255,0.85); font-style: italic; font-size: 1.05rem;">
+                "{{ course.original_prompt }}"
             </p>
         {% endif %}
-        <p class="lead mt-3">
+        <p class="lead mt-3" style="color: rgba(255,255,255,0.95);">
             Master <strong>{{ course.subject }}</strong> with this {{ course.level|lower }} level course. Takes ~{{ course.length }} to complete.
         </p>
         <div class="d-flex justify-content-center flex-wrap gap-3 mt-4 mb-4">
