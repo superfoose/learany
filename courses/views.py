@@ -31,6 +31,11 @@ def robots_txt(request):
     return HttpResponse("\n".join(lines), content_type="text/plain")
 
 
+def ads_txt(request):
+    content = "google.com, pub-6260947986056554, DIRECT, f08c47fec0942fa0"
+    return HttpResponse(content, content_type="text/plain")
+
+
 def home(request):
     if request.user.is_authenticated:
         return redirect('course_generator_form')
