@@ -13,6 +13,7 @@
                         <i class="fas fa-graduation-cap me-2"></i>
                         My Courses
                     </h5>
+                    {% if user.is_authenticated %}
                     <small class="text-muted">{{ user.first_name|default:user.username }}</small>
                     <div class="mt-2">
                         <a href="/accounts/logout/" class="btn btn-sm btn-outline-secondary w-100">
@@ -20,35 +21,52 @@
                             Sign Out
                         </a>
                     </div>
+                    {% else %}
+                    <small class="text-muted">Sign in to save your courses</small>
+                    <div class="mt-2">
+                        <a href="/accounts/google/login/?process=login&next=/app/" class="btn btn-sm btn-primary w-100">
+                            <i class="fab fa-google me-1"></i>
+                            Sign in with Google
+                        </a>
+                    </div>
+                    {% endif %}
                 </div>
 
                 <!-- Subscription Status Section -->
                 <div class="subscription-section">
                     <div class="subscription-status">
-                        {% if has_active_subscription %}
-                            <div class="subscription-active">
-                                <i class="fas fa-crown text-warning me-2"></i>
-                                <span class="fw-bold text-success">Premium Member</span>
-                            </div>
-                            <small class="text-muted d-block mt-1">Access to all features</small>
-                            <div class="subscription-actions mt-2">
-                                <a href="{% url 'billing_portal' %}" class="btn btn-sm btn-outline-primary w-100">
-                                    <i class="fas fa-cog me-1"></i>
-                                    Manage Subscription
-                                </a>
-                            </div>
+                        {% if user.is_authenticated %}
+                            {% if has_active_subscription %}
+                                <div class="subscription-active">
+                                    <i class="fas fa-crown text-warning me-2"></i>
+                                    <span class="fw-bold text-success">Premium Member</span>
+                                </div>
+                                <small class="text-muted d-block mt-1">Access to all features</small>
+                                <div class="subscription-actions mt-2">
+                                    <a href="{% url 'billing_portal' %}" class="btn btn-sm btn-outline-primary w-100">
+                                        <i class="fas fa-cog me-1"></i>
+                                        Manage Subscription
+                                    </a>
+                                </div>
+                            {% else %}
+                                <div class="subscription-inactive">
+                                    <i class="fas fa-lock text-muted me-2"></i>
+                                    <span class="fw-bold text-muted">Free Account</span>
+                                </div>
+                                <small class="text-muted d-block mt-1">Limited features available</small>
+                                <div class="subscription-actions mt-2">
+                                    <a href="{% url 'create_checkout_session' %}" class="btn btn-sm btn-warning w-100">
+                                        <i class="fas fa-crown me-1"></i>
+                                        Upgrade to Premium
+                                    </a>
+                                </div>
+                            {% endif %}
                         {% else %}
                             <div class="subscription-inactive">
-                                <i class="fas fa-lock text-muted me-2"></i>
-                                <span class="fw-bold text-muted">Free Account</span>
+                                <i class="fas fa-star text-warning me-2"></i>
+                                <span class="fw-bold text-muted">Free & Premium Plans</span>
                             </div>
-                            <small class="text-muted d-block mt-1">Limited features available</small>
-                            <div class="subscription-actions mt-2">
-                                <a href="{% url 'create_checkout_session' %}" class="btn btn-sm btn-warning w-100">
-                                    <i class="fas fa-crown me-1"></i>
-                                    Upgrade to Premium
-                                </a>
-                            </div>
+                            <small class="text-muted d-block mt-1">Generate courses, quizzes, and more</small>
                         {% endif %}
                     </div>
                 </div>
@@ -130,8 +148,7 @@
                             <div class="card-header gradient-bg text-white text-center py-4">
                                 <h3 class="card-title mb-0">
                                     <i class="fas fa-magic me-2"></i>
-                                    Hello {{ user.first_name|default:user.username }}!
-                                    Generate Your Course
+                                    {% if user.is_authenticated %}Hello {{ user.first_name|default:user.username }}! {% endif %}Generate Your Course
                                 </h3>
                             </div>
                             <div class="card-body p-4">
@@ -194,11 +211,19 @@
                                     </div>
 
                                     <div class="text-center">
+                                        {% if user.is_authenticated %}
                                         <button type="submit" class="btn btn-primary btn-lg px-5 py-3">
                                             <i class="fas fa-rocket me-2"></i>
                                             Generate My Course
                                             <i class="fas fa-arrow-right ms-2"></i>
                                         </button>
+                                        {% else %}
+                                        <a href="/accounts/google/login/?process=login&next=/app/" class="btn btn-primary btn-lg px-5 py-3">
+                                            <i class="fab fa-google me-2"></i>
+                                            Sign in with Google to Generate
+                                        </a>
+                                        <p class="text-muted small mt-2">Free to get started — no credit card required</p>
+                                        {% endif %}
                                     </div>
                                 </form>
                             </div>

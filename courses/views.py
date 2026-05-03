@@ -220,22 +220,28 @@ def create_customer_portal_session(request):
 
 
 
-@login_required
 def course_generator_form(request):
     """Landing page with form to input course parameters"""
     user = request.user
-    # Get all courses for this user for the sidebar
-    user_courses = Course.objects.filter(user=user).order_by('-created_at')
-
-    # Check subscription status using your existing function
-    user_has_subscription = has_active_subscription(user.email)
+    if user.is_authenticated:
+        user_courses = Course.objects.filter(user=user).order_by('-created_at')
+        user_has_subscription = has_active_subscription(user.email)
+        name = user.get_full_name() or user.first_name
+        email = user.email
+        username = user.username
+    else:
+        user_courses = []
+        user_has_subscription = False
+        name = ""
+        email = ""
+        username = ""
 
     context = {
-        "name": user.get_full_name() or user.first_name,
-        "email": user.email,
-        "username": user.username,
+        "name": name,
+        "email": email,
+        "username": username,
         "user_courses": user_courses,
-        "has_active_subscription": user_has_subscription,  # This was missing
+        "has_active_subscription": user_has_subscription,
     }
     return render(request, 'generator_form.html', context)
 
