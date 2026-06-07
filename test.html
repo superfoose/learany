@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Generate personalized courses, lessons, and quizzes instantly with AI. Perfect for teachers, students, and self-learners.">
+<title>Learnany | AI Course Generator</title>
+<style>
+  /* Reset & basics */
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+  body { background:#0f111a; color:#fff; line-height:1.6; text-align:center; overflow-x:hidden; }
+
+  a { color: inherit; text-decoration:none; }
+  button { cursor:pointer; transition:0.3s; }
+
+  /* Moving Background */
+  body::before {
+    content:"";
+    position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;
+    background: radial-gradient(circle at 20% 20%, #1e3c72, transparent 40%),
+                radial-gradient(circle at 80% 80%, #2a5298, transparent 40%),
+                radial-gradient(circle at 50% 50%, #00f0ff, transparent 60%);
+    background-size: 200% 200%;
+    animation: moveBG 30s linear infinite;
+  }
+  @keyframes moveBG {
+    0%{background-position:0% 0%,100% 100%,50% 50%;}
+    50%{background-position:100% 50%,0% 100%,50% 60%;}
+    100%{background-position:0% 0%,100% 100%,50% 50%;}
+  }
+
+  /* Hero / Header */
+  header {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height:60vh;
+    padding:3rem 1rem;
+  }
+  header h1 { font-size:3rem; margin-bottom:1rem; color:#00f0ff; text-shadow:0 0 20px #00f0ff; }
+  header p { font-size:1.2rem; margin-bottom:2rem; color:#ffa500; }
+  header button {
+    background:#ffa500; color:#0f111a; border:none; padding:1rem 2rem; font-size:1.1rem; border-radius:50px;
+    box-shadow:0 0 15px #ffa500; text-transform:uppercase;
+  }
+  header button:hover { transform:scale(1.05); box-shadow:0 0 25px #ffa500; }
+
+  main { max-width:1000px; margin:0 auto; padding:2rem 1rem; position:relative; z-index:1; }
+
+  /* Sections */
+  section { padding:4rem 1rem; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  section h2 { font-size:2rem; margin-bottom:2rem; color:#00f0ff; text-shadow:0 0 10px #00f0ff; }
+
+  /* Features */
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem; width:100%; }
+  .feature-card {
+    background:rgba(26,26,46,0.85); padding:2rem; border-radius:20px;
+    box-shadow:0 0 15px rgba(0,240,255,0.3);
+    transition:0.3s; text-align:center;
+  }
+  .feature-card:hover { transform:translateY(-5px); box-shadow:0 0 25px rgba(0,240,255,0.6); }
+  .feature-card h3 { margin-bottom:1rem; color:#00f0ff; text-shadow:0 0 8px #00f0ff; }
+  .feature-card p { color:#ccc; }
+
+  /* Generator */
+  .generator { background:rgba(26,26,46,0.85); padding:3rem; border-radius:20px; box-shadow:0 0 20px rgba(255,165,0,0.3); width:90%; max-width:600px; }
+  .generator input { width:80%; max-width:400px; padding:1rem; border-radius:50px; border:none; margin-bottom:1rem; font-size:1rem; }
+  .generator button { background:#ffa500; color:#0f111a; padding:1rem 2rem; border:none; border-radius:50px; font-size:1rem; box-shadow:0 0 15px #ffa500; }
+  .generator button:hover { transform:scale(1.05); box-shadow:0 0 25px #ffa500; }
+
+  /* Examples */
+  .examples { background:rgba(26,26,46,0.85); padding:3rem; border-radius:20px; box-shadow:0 0 20px rgba(0,240,255,0.3); width:90%; max-width:800px; }
+  .examples ul { list-style:none; padding-left:0; text-align:left; }
+  .examples li { padding:0.5rem 0; border-bottom:1px solid rgba(255,255,255,0.1); }
+
+  /* Footer */
+  footer { text-align:center; padding:2rem 1rem; font-size:0.9rem; color:#aaa; }
+
+  /* Responsive */
+  @media(max-width:600px){
+    header h1 { font-size:2rem; }
+    header p { font-size:1rem; }
+    .generator input { width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Learnany</h1>
+  <p>AI-powered courses, lessons, and quizzes instantly</p>
+  <button onclick="document.getElementById('generator').scrollIntoView({behavior:'smooth'})">Try It Now</button>
+</header>
+
+<main>
+  <section id="features">
+    <h2>Why Learnany?</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>AI-Powered Courses</h3>
+        <p>Generate full courses from YouTube content automatically.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Structured Lessons</h3>
+        <p>Chapters, lessons, and quizzes created instantly.</p>
+      </div>
+      <div class="feature-card">
+        <h3>For Everyone</h3>
+        <p>Perfect for teachers, students, and self-learners.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Save Time</h3>
+        <p>No more manual lesson planning or curriculum building.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="generator" class="generator">
+    <h2>Generate Your Course</h2>
+    <p>Enter a topic below and watch Learnany create a full course instantly.</p>
+    <input type="text" placeholder="Enter topic...">
+    <br>
+    <button>Generate Course</button>
+  </section>
+
+  <section id="examples" class="examples">
+    <h2>Example Output</h2>
+    <p>Python for Beginners: 12 Lessons</p>
+    <ul>
+      <li>Lesson 1: Introduction to Python</li>
+      <li>Lesson 2: Variables and Data Types</li>
+      <li>Lesson 3: Loops and Conditions</li>
+      <li>Lesson 4: Functions</li>
+      <li>Lesson 5: Lists and Dictionaries</li>
+      <li>Lesson 6: File I/O</li>
+      <li>Lesson 7: Modules and Libraries</li>
+      <li>Lesson 8: Object-Oriented Programming</li>
+      <li>Lesson 9: Error Handling</li>
+      <li>Lesson 10: Web Scraping Basics</li>
+      <li>Lesson 11: APIs and JSON</li>
+      <li>Lesson 12: Final Project</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Learnany. Built with ❤️ by a 17-year-old AI enthusiast.
+</footer>
+
+</body>
+</html>
