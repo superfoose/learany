@@ -74,6 +74,7 @@ urlpatterns = [
     path('contact/', views.contact_page, name='contact_page'),
     path('blog/', views.blog_index, name='blog_index'),
     path('blog/<slug:slug>/', views.blog_article, name='blog_article'),
+    path('learn/', views.sample_courses, name='sample_courses'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap'),
 
     # Terms and Privacy routes

@@ -239,6 +239,30 @@
     <meta property="og:site_name" content="Learnany">
     <link rel="canonical" href="https://learany-production.up.railway.app{{ request.path }}">
     {% block meta_tags %}{% endblock %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Learnany",
+      "url": "https://learany-production.up.railway.app",
+      "description": "AI-powered personalized learning platform that creates structured courses from YouTube's best educational content",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://learany-production.up.railway.app/app/",
+        "query-input": "required name=search_term_string"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Learnany",
+        "url": "https://learany-production.up.railway.app",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "gabbaytrading@gmail.com"
+        }
+      }
+    }
+    </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -527,10 +551,13 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'about_page' %}">About</a>
+                        <a class="nav-link" href="{% url 'sample_courses' %}">Explore</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'blog_index' %}">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about_page' %}">About</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'contact_page' %}">Contact</a>

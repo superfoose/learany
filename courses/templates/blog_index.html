@@ -3,17 +3,31 @@
 {% block title %}Learning Guides & Tips - Learnany Blog{% endblock %}
 
 {% block meta_tags %}
-<meta name="description" content="Expert guides on effective learning strategies, study techniques, and tips to get the most out of online education.">
+<meta name="description" content="Expert guides on effective learning strategies, study techniques, programming, digital marketing, and tips to get the most out of online education.">
 <meta property="og:title" content="Learnany Blog - Learning Guides & Tips">
-<meta property="og:description" content="Expert guides on effective learning strategies and online education tips.">
+<meta property="og:description" content="Expert guides on effective learning strategies, online education tips, and career development.">
 <meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Learnany Blog",
+  "description": "Expert guides on learning strategies, study techniques, and online education",
+  "url": "https://learany-production.up.railway.app/blog/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Learnany",
+    "url": "https://learany-production.up.railway.app"
+  }
+}
+</script>
 {% endblock %}
 
 {% block content %}
 <section class="hero-section text-center">
     <div class="container">
         <h1 class="display-4 fw-bold mb-3">Learning Guides & Tips</h1>
-        <p class="lead mb-0">Evidence-based strategies to learn faster and retain more</p>
+        <p class="lead mb-0">Evidence-based strategies to learn faster, retain more, and build real skills</p>
     </div>
 </section>
 
@@ -21,71 +35,160 @@
     <div class="row">
         <div class="col-lg-10 mx-auto">
             <div class="row">
+
                 <div class="col-md-6 mb-4">
                     <div class="card h-100">
-                        <div class="card-body">
-                            <span class="badge bg-primary mb-2">Learning Science</span>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-primary">Learning Science</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>8 min read</span>
+                            </div>
                             <h4 class="card-title"><a href="{% url 'blog_article' slug='how-to-learn-anything-faster' %}" class="text-decoration-none text-dark">How to Learn Anything Faster: 7 Science-Backed Techniques</a></h4>
-                            <p class="card-text">Discover proven methods from cognitive science that can dramatically improve how quickly you acquire new skills and knowledge. From spaced repetition to interleaving, these techniques are used by top performers worldwide.</p>
-                            <a href="{% url 'blog_article' slug='how-to-learn-anything-faster' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            <p class="card-text flex-grow-1">Discover proven methods from cognitive science that can dramatically improve how quickly you acquire new skills and knowledge. From spaced repetition to interleaving, these techniques are used by top performers worldwide.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>January 15, 2025</span>
+                                <a href="{% url 'blog_article' slug='how-to-learn-anything-faster' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-6 mb-4">
                     <div class="card h-100">
-                        <div class="card-body">
-                            <span class="badge bg-success mb-2">Online Learning</span>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-success">Online Learning</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>7 min read</span>
+                            </div>
                             <h4 class="card-title"><a href="{% url 'blog_article' slug='maximize-youtube-learning' %}" class="text-decoration-none text-dark">How to Maximize Learning from YouTube Videos</a></h4>
-                            <p class="card-text">YouTube is the world's largest free education platform, but most people use it passively. Learn how to transform video watching into active learning with note-taking strategies, comprehension checks, and structured review.</p>
-                            <a href="{% url 'blog_article' slug='maximize-youtube-learning' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            <p class="card-text flex-grow-1">YouTube is the world's largest free education platform, but most people use it passively. Learn how to transform video watching into active learning with note-taking strategies, comprehension checks, and structured review.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>January 28, 2025</span>
+                                <a href="{% url 'blog_article' slug='maximize-youtube-learning' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-6 mb-4">
                     <div class="card h-100">
-                        <div class="card-body">
-                            <span class="badge bg-warning text-dark mb-2">Career Growth</span>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-warning text-dark">Career Growth</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>10 min read</span>
+                            </div>
                             <h4 class="card-title"><a href="{% url 'blog_article' slug='self-taught-developer-guide' %}" class="text-decoration-none text-dark">The Complete Guide to Becoming a Self-Taught Developer in 2025</a></h4>
-                            <p class="card-text">A comprehensive roadmap for learning programming without a computer science degree. Covers which languages to start with, how to build a portfolio, and strategies for landing your first developer role.</p>
-                            <a href="{% url 'blog_article' slug='self-taught-developer-guide' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            <p class="card-text flex-grow-1">A comprehensive roadmap for learning programming without a computer science degree. Covers which languages to start with, how to build a portfolio, and strategies for landing your first developer role.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>February 10, 2025</span>
+                                <a href="{% url 'blog_article' slug='self-taught-developer-guide' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-6 mb-4">
                     <div class="card h-100">
-                        <div class="card-body">
-                            <span class="badge bg-info text-dark mb-2">Productivity</span>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-info text-dark">Productivity</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>6 min read</span>
+                            </div>
                             <h4 class="card-title"><a href="{% url 'blog_article' slug='building-consistent-study-habit' %}" class="text-decoration-none text-dark">Building a Consistent Study Habit: A Practical Framework</a></h4>
-                            <p class="card-text">Most learning fails not because of bad content, but because of inconsistency. This guide presents a practical framework for building and maintaining a daily study habit, based on behavioral psychology research.</p>
-                            <a href="{% url 'blog_article' slug='building-consistent-study-habit' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            <p class="card-text flex-grow-1">Most learning fails not because of bad content, but because of inconsistency. This guide presents a practical framework for building and maintaining a daily study habit, based on behavioral psychology research.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>February 24, 2025</span>
+                                <a href="{% url 'blog_article' slug='building-consistent-study-habit' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-6 mb-4">
                     <div class="card h-100">
-                        <div class="card-body">
-                            <span class="badge bg-danger mb-2">Study Skills</span>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-danger">Study Skills</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>7 min read</span>
+                            </div>
                             <h4 class="card-title"><a href="{% url 'blog_article' slug='active-recall-and-spaced-repetition' %}" class="text-decoration-none text-dark">Active Recall and Spaced Repetition: The Two Most Powerful Study Methods</a></h4>
-                            <p class="card-text">These two techniques alone can transform your learning effectiveness. Understand the science behind why they work and learn practical ways to implement them in your daily study routine.</p>
-                            <a href="{% url 'blog_article' slug='active-recall-and-spaced-repetition' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            <p class="card-text flex-grow-1">These two techniques alone can transform your learning effectiveness. Understand the science behind why they work and learn practical ways to implement them in your daily study routine.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>March 8, 2025</span>
+                                <a href="{% url 'blog_article' slug='active-recall-and-spaced-repetition' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-6 mb-4">
                     <div class="card h-100">
-                        <div class="card-body">
-                            <span class="badge bg-secondary mb-2">AI & Education</span>
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-secondary">AI & Education</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>8 min read</span>
+                            </div>
                             <h4 class="card-title"><a href="{% url 'blog_article' slug='ai-transforming-education' %}" class="text-decoration-none text-dark">How AI is Transforming Online Education</a></h4>
-                            <p class="card-text">Artificial intelligence is reshaping how we learn online. From personalized learning paths to automated assessments, explore how AI technologies are making education more effective, accessible, and affordable.</p>
-                            <a href="{% url 'blog_article' slug='ai-transforming-education' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            <p class="card-text flex-grow-1">Artificial intelligence is reshaping how we learn online. From personalized learning paths to automated assessments, explore how AI technologies are making education more effective, accessible, and affordable.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>March 22, 2025</span>
+                                <a href="{% url 'blog_article' slug='ai-transforming-education' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-success">Online Learning</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>9 min read</span>
+                            </div>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='youtube-vs-traditional-courses' %}" class="text-decoration-none text-dark">YouTube vs. Traditional Online Courses: Which is Better for Self-Learning?</a></h4>
+                            <p class="card-text flex-grow-1">An honest side-by-side comparison of free YouTube learning and paid traditional online courses — covering cost, structure, currency, and which format works best for different goals and learner types.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>April 7, 2025</span>
+                                <a href="{% url 'blog_article' slug='youtube-vs-traditional-courses' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-warning text-dark">Programming</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>11 min read</span>
+                            </div>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='learn-programming-language-guide' %}" class="text-decoration-none text-dark">How to Learn a Programming Language: From Complete Beginner to Coding Confidently</a></h4>
+                            <p class="card-text flex-grow-1">A practical step-by-step roadmap for learning your first or next programming language — covering language choice, the four stages of learning, project progression, and the most common mistakes to avoid.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>April 21, 2025</span>
+                                <a href="{% url 'blog_article' slug='learn-programming-language-guide' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                <span class="badge bg-primary">Learning Science</span>
+                                <span class="text-muted small"><i class="fas fa-clock me-1"></i>9 min read</span>
+                            </div>
+                            <h4 class="card-title"><a href="{% url 'blog_article' slug='science-of-forgetting' %}" class="text-decoration-none text-dark">The Science of Forgetting: Why You Lose Information and How to Retain It</a></h4>
+                            <p class="card-text flex-grow-1">Why does information disappear so quickly after you learn it? The forgetting curve explained — along with the memory science behind spaced repetition, active recall, and why sleep is your most powerful study tool.</p>
+                            <div class="d-flex align-items-center justify-content-between mt-2">
+                                <span class="text-muted small"><i class="fas fa-calendar me-1"></i>May 12, 2025</span>
+                                <a href="{% url 'blog_article' slug='science-of-forgetting' %}" class="btn btn-outline-primary btn-sm">Read Guide</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
