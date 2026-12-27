@@ -10,11 +10,13 @@ from .models import Course, Chapter, Episode, Quiz, QuizQuestion, EpisodeTranscr
 from .services_optimized import OptimizedCourseGeneratorService as CourseGeneratorService
 from .episode_service import EpisodeContentService  # UNCOMMENTED - Now using the service
 import json
+import logging
 import stripe
 from django.contrib.auth.decorators import login_required
 from chargebee import Chargebee
 
-stripe.api_key = settings.STRIPE_TEST_PUBLIC_KEY
+logger = logging.getLogger(__name__)
+stripe.api_key = getattr(settings, "STRIPE_SECRET_KEY", "")
 from django.http import HttpResponse
 
 from django.http import HttpResponse
@@ -62,21 +64,24 @@ def get_or_create_stripe_customer(email):
         return customers.data[0]
 
 def has_active_subscription(email):
-    # Get Stripe customer (assuming you store or can retrieve it by email)
-    customers = stripe.Customer.list(email=email).data
-    if not customers:
-        return False  # No Stripe customer found
+    if not stripe.api_key:
+        return False
 
-    customer_id = customers[0].id
+    try:
+        customers = stripe.Customer.list(email=email).data
+        if not customers:
+            return False
 
-    # Get all subscriptions for that customer
-    subscriptions = stripe.Subscription.list(customer=customer_id, status='all', expand=['data.default_payment_method'])
+        subscriptions = stripe.Subscription.list(customer=customers[0].id, status="all")
+        return any(sub.status in {"active", "trialing"} for sub in subscriptions.auto_paging_iter())
+    except stripe.StripeError as error:
+        # Sign-in and page rendering still work when billing is unavailable.
+        logger.warning("Stripe subscription lookup failed (%s)", type(error).__name__)
+        return False
 
-    for sub in subscriptions.auto_paging_iter():
-        if sub.status in ['active', 'trialing']:
-            return True
 
-    return False  # No active or trialing subscription found
+def billing_unavailable():
+    return JsonResponse({"error": "Billing is temporarily unavailable."}, status=503)
 
 
 # def has_active_subscription(email):
@@ -129,7 +134,13 @@ def has_active_subscription(email):
 #     else:
 #         return JsonResponse({'error': 'User not authenticated'}, status=403)
 def create_checkout_session(request):
-    if request.user.is_authenticated:
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "User not authenticated"}, status=403)
+
+    if not stripe.api_key:
+        return billing_unavailable()
+
+    try:
         user = request.user
 
         # Optional: get or create Stripe customer
@@ -157,8 +168,9 @@ def create_checkout_session(request):
             cancel_url=request.build_absolute_uri('/cancel/'),
         )
         return redirect(session.url)
-    else:
-        return JsonResponse({'error': 'User not authenticated'}, status=403)
+    except stripe.StripeError as error:
+        logger.warning("Stripe checkout failed (%s)", type(error).__name__)
+        return billing_unavailable()
 
 
 def success(request):
@@ -179,22 +191,29 @@ def post_login_redirect(request):
 
 @login_required
 def create_customer_portal_session(request):
-    user = request.user
+    if not stripe.api_key:
+        return billing_unavailable()
 
-    # Find the user's Stripe customer
-    customers = stripe.Customer.list(email=user.email).data
-    if not customers:
-        return JsonResponse({'error': 'Customer not found'}, status=404)
+    try:
+        user = request.user
 
-    customer_id = customers[0].id
+        # Find the user's Stripe customer
+        customers = stripe.Customer.list(email=user.email).data
+        if not customers:
+            return JsonResponse({'error': 'Customer not found'}, status=404)
 
-    # Create the Stripe portal session
-    session = stripe.billing_portal.Session.create(
-        customer=customer_id,
-        return_url=request.build_absolute_uri('/'),  # redirect after managing subscription
-    )
+        customer_id = customers[0].id
 
-    return redirect(session.url)
+        # Create the Stripe portal session
+        session = stripe.billing_portal.Session.create(
+            customer=customer_id,
+            return_url=request.build_absolute_uri('/'),  # redirect after managing subscription
+        )
+
+        return redirect(session.url)
+    except stripe.StripeError as error:
+        logger.warning("Stripe customer portal failed (%s)", type(error).__name__)
+        return billing_unavailable()
 
 
 
