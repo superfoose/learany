@@ -11,12 +11,14 @@ from .services_optimized import OptimizedCourseGeneratorService as CourseGenerat
 from .episode_service import EpisodeContentService  # UNCOMMENTED - Now using the service
 import json
 import logging
+import os
+
 import stripe
 from django.contrib.auth.decorators import login_required
 from chargebee import Chargebee
 
 logger = logging.getLogger(__name__)
-stripe.api_key = getattr(settings, "STRIPE_SECRET_KEY", "")
+stripe.api_key = os.getenv("STRIPE_SECRET_KEY", "").strip()
 from django.http import HttpResponse
 
 from django.http import HttpResponse
